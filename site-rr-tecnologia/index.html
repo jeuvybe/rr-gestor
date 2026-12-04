@@ -8,7 +8,17 @@
 <meta property="og:title" content="RR Tecnologia: sites sob medida e identidade visual lapidada">
 <meta property="og:description" content="Landing pages e sites rápidos, com marca refinada para o digital.">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1080 1080'%3E%3Crect width='1080' height='1080' rx='220' fill='%230B1F3A'/%3E%3Cg fill='%23F3F7FC' fill-rule='evenodd'%3E%3Cpath d='M194 284H377.5A147.5 147.5 0 0 1 377.5 579H273V755H194ZM273 363V500H377.5A68.5 68.5 0 0 0 377.5 363Z'/%3E%3Cpath d='M345.5 594H437.5L531 755H439Z'/%3E%3Cpath d='M554 284H737.5A147.5 147.5 0 0 1 737.5 579H633V755H554ZM633 363V500H737.5A68.5 68.5 0 0 0 737.5 363Z'/%3E%3C/g%3E%3Cpath d='M705.5 594H797.5L891 755H799Z' fill='%2300B8D9'/%3E%3C/svg%3E">
+<link rel="icon" href="marca/favicon.ico" sizes="48x48">
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+<link rel="manifest" href="marca/site.webmanifest">
+<!-- Quando houver domínio, troque por URL absoluta (ex.: https://seudominio.com.br/marca/imagem-compartilhar.png) -->
+<meta property="og:image" content="marca/imagem-compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
@@ -153,7 +163,7 @@ p{margin:0}
 .steps .get b{font-weight:600}
 
 /* ---------- Projetos ---------- */
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .case{display:flex;flex-direction:column;gap:14px}
 .case .m{text-decoration:none;display:flex;flex-direction:column;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line-d);background:var(--n8);transition:border-color var(--t1) var(--ease),transform var(--t2) var(--ease)}
 .case .m:hover{border-color:rgba(0,184,217,.55);transform:translateY(-3px)}
@@ -276,6 +286,9 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .svc{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
   .steps::before{display:none}
+  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases .case:last-child{grid-column:1/-1}
+  .cases .case:last-child img{aspect-ratio:16/7}
 }
 @media(max-width:600px){
   .hero .actions .btn{flex:1 1 auto}
@@ -290,6 +303,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .steps li{padding:0 0 32px}
   .mark{left:-40px}
   .cases{grid-template-columns:minmax(0,1fr)}
+  .cases .case:last-child img{aspect-ratio:16/11}
   .f2{grid-template-columns:minmax(0,1fr)}
   .spec thead{display:none}
   .spec tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line-l)}
@@ -501,6 +515,16 @@ input[aria-invalid=true]{border-color:#FF6B6B}
         <p class="seg">Salão de beleza em Vila Velha, ES</p>
         <p class="desc">Salão com serviços, depoimentos e agendamento em um toque, pelo WhatsApp ou pela agenda online.</p>
         <a class="go" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener">Ver site no ar</a>
+      </article>
+      <article class="case">
+        <a class="m" href="#inicio" aria-label="Voltar ao topo deste site, o site da RR Tecnologia">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>RR Tecnologia</span></span>
+          <img src="img/case-rr.webp" width="960" height="660" loading="lazy" alt="Topo do site da RR Tecnologia: título “Sites e marcas, do rascunho ao ar.” cortado pela perna ciano da logo, com o rascunho à direita">
+        </a>
+        <div class="meta"><h3>RR Tecnologia</h3><span class="chip">Site + marca</span></div>
+        <p class="seg">Sites e identidade visual em Joinville, SC</p>
+        <p class="desc">O site que você está vendo. Lapidamos a logo, definimos cores e fontes para a tela e transformamos a perna ciano da marca no corte do topo.</p>
+        <a class="go" href="#inicio">Voltar ao topo</a>
       </article>
     </div>
   </div>

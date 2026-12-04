@@ -35,7 +35,8 @@ A implementação de referência é `index.html` nesta pasta: HTML, CSS e JS pur
   - *Negativa (principal):* off-white `#F3F7FC` sobre navy `#0B1F3A`, perna em ciano.
   - *Positiva:* navy sobre branco ou `#F3F7FC`, perna em ciano.
   - *Monocromática:* tudo off-white ou tudo navy. A perna perde o ciano só quando a impressão tem uma cor.
-  - *Favicon / avatar:* quadrado navy com cantos de raio 20% e o monograma centralizado (já está em `app/icon.svg`).
+  - *Favicon / avatar:* quadrado navy com cantos de raio 20% e o monograma centralizado.
+- **Arquivos prontos:** pasta `marca/` com monograma, horizontal e vertical nas quatro cores (SVG com o nome em contorno e PNG), favicon, ícones de app, avatar do Instagram e imagem de compartilhamento. O `marca/LEIAME.md` explica cada arquivo.
 - **Nunca:** aplicar ciano na primeira perna; usar degradê, sombra, contorno ou brilho; girar ou distorcer; pôr a logo sobre foto sem uma faixa sólida; usar o ciano como fundo da logo.
 
 ## 3. Tokens
@@ -123,7 +124,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | 1b | Como contratar (branco) | Mostrar que começar é simples | 3 passos (conversa, proposta fechada, contrato) e CTA "Começar pelo WhatsApp" |
 | 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
 | 3 | Processo (branco) | Reduzir a insegurança | 4 etapas com duração e "você recebe" |
-| 4 | Projetos (navy) | Prova visual | 2 sites no ar: Borges Veículos (site) e Morena Flor (site + marca), com print, o que a RR fez, segmento, cidade e link. Há espaço para um terceiro case, que o cliente vai mandar |
+| 4 | Projetos (navy) | Prova visual | 3 cases: Borges Veículos (site), Morena Flor (site + marca) e o próprio site da RR (site + marca, o card volta ao topo da página). Cada um com print, o que a RR fez, segmento, cidade e link |
 | 4b | Investimento (claro) | Responder "quanto custa" antes da conversa | Página Essencial a partir de R$ 499, Site + Marca por proposta, Cuidado Mensal a partir de R$ 250/mês; formas de pagamento e garantias |
 | 4c | Raio-X (navy) | Captar quem ainda não decidiu | 5 sinais de que o site ficou para trás e CTA do raio-X grátis em até 72 horas |
 | 5 | Padrão técnico (claro) | Diferenciais verificáveis | Tabela critério / padrão / como conferir |
@@ -146,6 +147,6 @@ No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado)
 - Site + Marca fica como "Proposta fechada", sem valor na página (decisão do cliente).
 - Avaliações do Google e "quem faz" ainda não existem; não entram no site até haver dados reais.
 - Cidade: Joinville, SC (confirmado). CNPJ 56.898.536/0001-20 (confirmado).
-- Terceiro case: o Boa Escuta saiu; o cliente vai mandar outro. Para incluir, copie um `article.case`, volte a grade de `.cases` para 3 colunas e acrescente o print em `img/`.
+- Terceiro case: o próprio site da RR, ainda sem domínio. A barra do card mostra "RR Tecnologia" e o link volta ao topo. Quando houver domínio, troque a barra e o link, e use URL absoluta no `og:image`.
 
 Ao trocar, remova a classe `ph`.
