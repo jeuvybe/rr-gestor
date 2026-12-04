@@ -110,7 +110,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | Campo de texto | Padrão | hover, focus (borda ciano), inválido (`aria-invalid`, borda vermelha + mensagem) | 16px para o iOS não dar zoom; rótulo sempre visível |
 | Chip de escolha | Rádio estilizado | selecionado (borda ciano + fundo 12%), focus | 44px de altura, `fieldset` + `legend` |
 | Card de serviço | Claro, escuro | — | Título H3, lista com marcador de 60° |
-| Card de projeto | — | — | Mock decorativo com `aria-hidden`, nome em H3 |
+| Card de projeto | — | hover (sobe 3px, borda ciano), focus | Print 16:11 numa moldura de navegador com o domínio; o card inteiro é link com `aria-label`; imagem com `alt` descritivo; nome em H3 |
 | Tabela técnica | — | — | Vira lista empilhada abaixo de 600px, com rótulos via `data-l` |
 | FAQ | `details` / `summary` | aberto/fechado | Nativo, funciona sem JS |
 | Comparador antes/depois | — | arrastando, focus | `input range` real: teclado e leitor de tela funcionam |
@@ -125,7 +125,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | 1 | Hero (navy) | Dizer o que faz em 5 s | H1, apoio, 2 CTAs, 3 garantias, comparador antes/depois com corte a 60° |
 | 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
 | 3 | Processo (branco) | Reduzir a insegurança | 4 etapas com duração e "você recebe" |
-| 4 | Projetos (navy) | Prova visual | 3 cards de case (hoje conceitos ilustrativos) |
+| 4 | Projetos (navy) | Prova visual | 3 sites no ar: Borges Veículos, Morena Flor e Boa Escuta, com print, cidade, segmento e link |
 | 5 | Padrão técnico (claro) | Diferenciais verificáveis | Tabela critério / padrão / como conferir |
 | 6 | Dúvidas (branco) | Tirar objeções | 6 perguntas em `details` |
 | 7 | Contato (navy profundo) | Converter | Canais diretos + formulário que monta a mensagem de WhatsApp |
@@ -137,12 +137,11 @@ Ritmo de cor: **navy → claro → branco → navy → claro → branco → navy
 
 ## 6. Placeholders para trocar
 
-No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado). Procure por `ph` e por `WHATS`:
+No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado). Procure por `ph`:
 
-- `WHATS = '5500000000000'` no script e o link `wa.me` → número real com 55 + DDD.
 - E-mail `contato@rrtecnologia.com.br` → confirmar o endereço.
 - CNPJ `00.000.000/0001-00`.
-- Os 3 cases da seção Projetos são **conceitos fictícios**: trocar por projetos reais (imagem 16:11, nome, segmento, o que foi feito).
+- Cases: os prints ficam em `img/case-*.webp` (960×660, 16:11, capturados da página inicial em dezembro de 2026). Para um case novo, capture a tela em 1440×990 e reduza para 960×660.
 - Prazos típicos, "Meta de nota 90+" e a duração do "período de ajustes": confirmar que são a política real.
 - Cidade: está como "Santa Catarina" (deduzido do @rrtecnologia.sc).
 

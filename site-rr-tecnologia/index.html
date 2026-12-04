@@ -172,32 +172,20 @@ p{margin:0}
 /* ---------- Projetos ---------- */
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .case{display:flex;flex-direction:column;gap:14px}
-.case .m{position:relative;aspect-ratio:16/11;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line-d)}
-.case .m>*{position:absolute}
+.case .m{text-decoration:none;display:flex;flex-direction:column;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line-d);background:var(--n8);transition:border-color var(--t1) var(--ease),transform var(--t2) var(--ease)}
+.case .m:hover{border-color:rgba(0,184,217,.55);transform:translateY(-3px)}
+.case .m:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.case .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-bottom:1px solid var(--line-d);font-size:12px;color:var(--mut-d);white-space:nowrap;overflow:hidden}
+.case .bar i{width:7px;height:7px;border-radius:50%;background:var(--n7);flex:none}
+.case .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.case img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.case .desc{font-size:15px;color:var(--paper);opacity:.88;margin:0}
+.case .go{font-size:14px;font-weight:600;color:var(--cy);text-decoration:none;align-self:flex-start}
+.case .go:hover{text-decoration:underline;text-underline-offset:3px}
 .case .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.case .seg{font-size:14px;color:var(--mut-d)}
+.case p{margin:0}
+.case .seg{font-size:14px;color:var(--mut-d);margin-top:-8px}
 .chip{display:inline-block;padding:5px 9px;border-radius:var(--r-s);border:1px solid var(--line-d);font-size:13px;color:var(--mut-d);white-space:nowrap}
-.note{margin-top:28px;font-size:14px;color:var(--mut-d)}
-/* mock 1: clínica */
-.c1{background:#F6F8FB}.c1 .a{left:8%;top:10%;width:18%;height:5%;background:#2C4BFF;border-radius:3px}
-.c1 .b{left:8%;top:28%;width:46%;height:28%;background:linear-gradient(#0F1B3D 0 38%,transparent 38% 54%,#0F1B3D 54% 100%);border-radius:3px;clip-path:inset(0 18% 0 0 round 3px)}
-.c1 .c{left:8%;top:66%;width:22%;height:10%;background:#2C4BFF;border-radius:4px}
-.c1 .d{right:7%;top:20%;width:34%;height:66%;border-radius:120px 120px 10px 10px;background:linear-gradient(160deg,#C9D4FF,#8FA3FF)}
-.c1 .e{right:16%;top:44%;width:16%;height:30%;border-radius:50% 50% 8px 8px;background:#F6F8FB;opacity:.85}
-/* mock 2: hamburgueria */
-.c2{background:#16110E}.c2 .a{left:7%;top:12%;width:44%;height:36%;background:linear-gradient(#FF5B2E 0 42%,transparent 42% 58%,#FFE9D6 58% 100%);border-radius:2px;clip-path:inset(0 8% 0 0)}
-.c2 .b{left:7%;top:62%;width:26%;height:11%;background:#FFE9D6;border-radius:3px}
-.c2 .c{right:6%;top:18%;width:40%;height:22%;border-radius:120px 120px 10px 10px;background:linear-gradient(#E0A24A,#B97321)}
-.c2 .d{right:6%;top:41%;width:40%;height:9%;border-radius:6px;background:#3F7D2F}
-.c2 .e{right:6%;top:51%;width:40%;height:14%;border-radius:6px;background:#5A2A18}
-.c2 .f{right:6%;top:66%;width:40%;height:14%;border-radius:8px 8px 40px 40px;background:linear-gradient(#D58B35,#A96118)}
-/* mock 3: engenharia */
-.c3{background:#EDEFF2}.c3 .a{left:0;top:0;width:38%;height:100%;background:#1F262E}
-.c3 .b{left:6%;top:14%;width:24%;height:26%;background:linear-gradient(#EDEFF2 0 30%,transparent 30% 50%,#EDEFF2 50% 80%,transparent 80%);border-radius:2px}
-.c3 .c{left:6%;top:70%;width:16%;height:9%;background:#F2B705;border-radius:3px}
-.c3 .d{left:46%;top:14%;width:46%;height:72%;background:repeating-linear-gradient(90deg,#C8CED6 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,#C8CED6 0 1px,transparent 1px 24px)}
-.c3 .e{left:54%;top:30%;width:30%;height:46%;background:#1F262E;clip-path:polygon(0 100%,0 30%,50% 0,100% 30%,100% 100%)}
-.c3 .f{left:66%;top:62%;width:7%;height:14%;background:#F2B705}
 
 /* ---------- Padrão técnico ---------- */
 .spec{width:100%;border-collapse:collapse;font-size:16px}
@@ -262,7 +250,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .steps::before{display:none}
   .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cases .case:last-child{grid-column:1/-1}
-  .cases .case:last-child .m{aspect-ratio:16/7}
+  .cases .case:last-child img{aspect-ratio:16/7}
 }
 @media(max-width:600px){
   .hero .wrap{display:flex;flex-direction:column}
@@ -273,7 +261,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .steps li{padding:0 0 32px}
   .mark{left:-40px}
   .cases{grid-template-columns:minmax(0,1fr)}
-  .cases .case:last-child .m{aspect-ratio:16/11}
+  .cases .case:last-child img{aspect-ratio:16/11}
   .f2{grid-template-columns:minmax(0,1fr)}
   .tag{top:8px;padding:5px 8px;font-size:12px}.tag.a{left:8px}.tag.d{right:8px}
   .knob{width:36px;height:36px;margin:-18px 0 0 -18px}
@@ -462,26 +450,40 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   <div class="wrap">
     <div class="sec-head">
       <h2>Projetos</h2>
-      <p class="lead">Cada projeto mostra o site e a marca lado a lado, com o problema que resolvemos e o que mudou.</p>
+      <p class="lead">Sites no ar, feitos para negócios locais serem encontrados e fecharem pelo celular. Clique em um projeto para visitar.</p>
     </div>
     <div class="cases">
       <article class="case">
-        <div class="m c1" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i></div>
-        <div class="meta"><h3>Clínica Âmbar</h3><span class="chip">Site + identidade</span></div>
-        <p class="seg">Saúde · agendamento direto pelo WhatsApp na primeira dobra</p>
+        <a class="m" href="https://borges-veiculos-kappa.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Borges Veículos em nova aba">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>borges-veiculos-kappa.vercel.app</span></span>
+          <img src="img/case-borges.webp" width="960" height="660" loading="lazy" alt="Página inicial do site da Borges Veículos: título “Seu próximo carro está aqui” sobre foto da loja">
+        </a>
+        <div class="meta"><h3>Borges Veículos</h3><span class="chip">Seminovos</span></div>
+        <p class="seg">Canoinhas, SC</p>
+        <p class="desc">Estoque online com busca por modelo e filtro por estilo, simulação de parcelas e fechamento pelo WhatsApp.</p>
+        <a class="go" href="https://borges-veiculos-kappa.vercel.app/" target="_blank" rel="noopener">Ver site no ar ↗</a>
       </article>
       <article class="case">
-        <div class="m c2" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i></div>
-        <div class="meta"><h3>Brasa Burger</h3><span class="chip">Landing page</span></div>
-        <p class="seg">Alimentação · cardápio leve e pedido em dois toques</p>
+        <a class="m" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Morena Flor · Espaço Mulher em nova aba">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>morena-flor-six.vercel.app</span></span>
+          <img src="img/case-morena.webp" width="960" height="660" loading="lazy" alt="Página inicial do site do Morena Flor: título “Você já é linda. A gente só acende a luz.” sobre foto de uma noiva">
+        </a>
+        <div class="meta"><h3>Morena Flor · Espaço Mulher</h3><span class="chip">Beleza</span></div>
+        <p class="seg">Vila Velha, ES</p>
+        <p class="desc">Salão com serviços, depoimentos e agendamento em um toque, pelo WhatsApp ou pela agenda online.</p>
+        <a class="go" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener">Ver site no ar ↗</a>
       </article>
       <article class="case">
-        <div class="m c3" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><i class="e"></i><i class="f"></i></div>
-        <div class="meta"><h3>Vértice Engenharia</h3><span class="chip">Identidade + site</span></div>
-        <p class="seg">Construção · portfólio de obras e pedido de orçamento técnico</p>
+        <a class="m" href="https://www.boaescuta.com/" target="_blank" rel="noopener" aria-label="Abrir o site Boa Escuta em nova aba">
+          <span class="bar" aria-hidden="true"><i></i><i></i><i></i><span>boaescuta.com</span></span>
+          <img src="img/case-boaescuta.webp" width="960" height="660" loading="lazy" alt="Página inicial do site da Boa Escuta: logo da clínica auditiva e banner “Tecnologia auditiva para sua qualidade de vida”">
+        </a>
+        <div class="meta"><h3>Boa Escuta</h3><span class="chip">Saúde auditiva</span></div>
+        <p class="seg">Guaratuba, PR</p>
+        <p class="desc">Clínica de aparelhos auditivos com serviços, catálogo de aparelhos, endereço e blog.</p>
+        <a class="go" href="https://www.boaescuta.com/" target="_blank" rel="noopener">Ver site no ar ↗</a>
       </article>
     </div>
-    <p class="note">Os três projetos acima são conceitos ilustrativos que mostram o formato da vitrine. Substitua pelos cases reais da RR Tecnologia.</p>
   </div>
 </section>
 
@@ -531,7 +533,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
       <h2>Conte o que você precisa. A proposta chega pelo WhatsApp.</h2>
       <p class="lead" style="margin-top:16px">Preencha ao lado e a mensagem já sai montada. Se preferir, fale direto por um destes canais.</p>
       <ul class="chan">
-        <li><span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><small>WhatsApp</small><a class="ph" href="https://wa.me/5500000000000">(00) 00000-0000</a></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><small>WhatsApp</small><a href="https://wa.me/5547988660576">(47) 98866-0576</a></span></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#ig"/></svg></span><span><small>Instagram</small><a href="https://www.instagram.com/rrtecnologia.sc/">@rrtecnologia.sc</a></span></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#ml"/></svg></span><span><small>E-mail</small><a class="ph" href="mailto:contato@rrtecnologia.com.br">contato@rrtecnologia.com.br</a></span></li>
       </ul>
@@ -573,7 +575,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 <script>
 {
   /* Configuração do contato: troque pelo número real (só dígitos, com 55 + DDD) */
-  const WHATS = '5500000000000';
+  const WHATS = '5547988660576';
 
   /* ---- Corte antes/depois na diagonal de 60° ---- */
   const cut = document.getElementById('cut');
