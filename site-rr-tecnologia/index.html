@@ -14,11 +14,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  estúdio técnico e sóbrio: poucas cores, contraste alto, detalhe de engenharia
-   IDEA   o "corte" da lapidação: a perna diagonal do R (60°) separa o antes (estrutura) do depois (site pronto)
-   PICTURE moldura de navegador com antes/depois cortado na diagonal de 60°, arrastável
+   IDEA   o "corte" da lapidação: a perna diagonal do R (60°) separa o rascunho da versão pronta
+   PICTURE o próprio topo da página, cortado pela perna ciano: à esquerda pronto, à direita em rascunho; arrastável
    COLOUR navy #0B1F3A domina; off-white #F3F7FC sustenta; ciano #00B8D9 só como acento (CTA, foco, estado)
    TYPE   Sora 600/700 (geometria da logo) + Inter 400/500/600
-   LAYOUT título no topo, imagem larga embaixo; bandas alternam navy e claro; celular empilha título, imagem, ações */
+   LAYOUT título grande no topo atravessado pela perna; bandas alternam navy e claro */
 
 /* ---------- Tokens (espelhados em DESIGN-SYSTEM.md) ---------- */
 :root{
@@ -26,7 +26,7 @@
   --n95:#071628;--n9:#0B1F3A;--n8:#11294A;--n7:#1B3A62;
   --paper:#F3F7FC;--white:#FFFFFF;
   --cy:#00B8D9;--cyd:#007A94;--cyt:#DDF5FA;
-  --mut-d:#A9B8CC;--mut-l:#4A5B73;
+  --mut-d:#A9B8CC;--mut-l:#4A5B73;--graph:#8DA0BC;
   --line-d:rgba(243,247,252,.12);--line-l:#DCE4EE;
   --f-d:"Sora","Inter",system-ui,sans-serif;
   --f-t:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -85,61 +85,42 @@ p{margin:0}
 @media(max-width:940px){.nav{display:none}.top .btn{margin-left:auto}}
 @media(max-width:420px){.brand small{display:none}.top .btn span{display:none}}
 
-/* ---------- Hero ---------- */
-.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(48px,6vw,88px);position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0 0 auto auto;width:min(46vw,620px);height:100%;z-index:-1;opacity:.5;background:repeating-linear-gradient(120deg,transparent 0 34px,rgba(0,184,217,.07) 34px 36px);-webkit-mask:linear-gradient(200deg,#000 10%,transparent 60%);mask:linear-gradient(200deg,#000 10%,transparent 60%)}
-.hero h1{max-width:22ch}
-.hero-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-top:24px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding:0;list-style:none;color:var(--mut-d);font-size:15px}
-.facts li{display:flex;align-items:center;gap:10px}
-.tick{width:10px;height:14px;flex:none;background:var(--cy);clip-path:polygon(0 0,45% 0,100% 100%,55% 100%)}
+/* ---------- Hero: a perna ciano separa o rascunho da versão pronta ---------- */
+.hero{position:relative;overflow:hidden;--t:110%;--k2:0px;--bw:18px;
+  --pad:max(5vw,16px);--gut:calc(var(--pad) + max(0px,(100% - 2 * var(--pad) - var(--max)) / 2))}
+.hero .layer{padding:clamp(56px,9vh,112px) var(--pad) clamp(76px,10vh,112px)}
+.hero .ttl{font-family:var(--f-d);font-weight:700;font-size:clamp(44px,8vw,124px);line-height:.98;letter-spacing:-.035em;max-width:12ch;text-wrap:balance;margin:0}
+.hero .lead{margin-top:clamp(22px,3vw,34px)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.final{position:relative;z-index:1;background:var(--n9);clip-path:polygon(0 0,var(--t) 0,calc(var(--t) + var(--k2)) 100%,0 100%)}
+.draft{position:absolute;inset:0;z-index:0;color:var(--graph);background-color:var(--n95);
+  background-image:linear-gradient(rgba(141,160,188,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(141,160,188,.07) 1px,transparent 1px);background-size:32px 32px}
+.draft .ttl{color:transparent;-webkit-text-stroke:1.25px var(--graph);position:relative;outline:1px dashed rgba(141,160,188,.55);outline-offset:10px;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(.98em - 1px),rgba(0,184,217,.45) calc(.98em - 1px) .98em)}
+.draft .ttl::after{content:"título em Sora 700, 8vw";position:absolute;right:-10px;top:-34px;font:500 13px/1 var(--f-t);letter-spacing:0;color:var(--graph);-webkit-text-stroke:0;white-space:nowrap}
+.hero .draft .lead{color:var(--graph);outline:1px dashed rgba(141,160,188,.45);outline-offset:8px}
+.hero .draft .btn{background:transparent;border:1.5px dashed var(--graph);color:var(--graph)}
+.hero .draft .btn svg{opacity:.5}
+.note{font:500 13px/1.3 var(--f-t);color:var(--graph)}
+.edge{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(141,160,188,.5)}
+.edge.l{left:var(--gut)}.edge.r{right:var(--gut)}
+.edge.r span{position:absolute;top:18px;right:10px;white-space:nowrap}
+.dim{position:absolute;left:var(--gut);right:var(--gut);top:28px;height:1px;background:rgba(141,160,188,.5)}
+.dim::before,.dim::after{content:"";position:absolute;top:-5px;width:1px;height:11px;background:var(--graph)}
+.dim::before{left:0}.dim::after{right:0}
+.dim span{position:absolute;right:50%;top:-20px;transform:translateX(50%);padding:0 6px;background:var(--n95)}
+.leg{position:absolute;inset:0;z-index:2;background:var(--cy);cursor:ew-resize;touch-action:none;
+  clip-path:polygon(var(--t) 0,calc(var(--t) + var(--bw)) 0,calc(var(--t) + var(--k2) + var(--bw)) 100%,calc(var(--t) + var(--k2)) 100%)}
+.cmp{position:absolute;z-index:3;left:var(--gut);bottom:24px;display:flex;align-items:center;gap:12px;color:var(--mut-d)}
+.cmp input{width:clamp(120px,16vw,200px);accent-color:var(--cy);margin:0;height:28px;cursor:pointer}
 
-/* Moldura antes/depois */
-.shot{margin-top:clamp(32px,4vw,52px);border-radius:var(--r-l);background:var(--n8);border:1px solid var(--line-d);overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.7)}
-.chrome{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:1px solid var(--line-d)}
-.dots{display:flex;gap:7px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--n7)}
-.url{flex:1;max-width:360px;margin-inline:auto;height:26px;border-radius:var(--r-s);background:var(--n95);color:var(--mut-d);font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}
-.url b{width:8px;height:8px;border-radius:50%;background:var(--cy)}
-.cut{position:relative;aspect-ratio:960/440;overflow:hidden;--p:52%;--k:60px;background:#E9EEF4}
-.stage{position:absolute;left:0;top:0;width:960px;height:440px;transform-origin:0 0}
-.after{clip-path:polygon(calc(var(--p) - var(--k)) 0,100% 0,100% 100%,calc(var(--p) + var(--k)) 100%)}
-.leg{position:absolute;inset:0;background:var(--cy);pointer-events:none;clip-path:polygon(calc(var(--p) - var(--k) - 9px) 0,calc(var(--p) - var(--k) + 9px) 0,calc(var(--p) + var(--k) + 9px) 100%,calc(var(--p) + var(--k) - 9px) 100%)}
-.knob{position:absolute;left:var(--p);top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:var(--r-s);background:var(--n9);border:2px solid var(--cy);display:grid;place-items:center;pointer-events:none;color:var(--cy)}
-.knob svg{width:22px}
-.cut input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.cut:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:-2px}
-.tag{position:absolute;top:14px;padding:6px 10px;border-radius:var(--r-s);font:600 13px/1 var(--f-t);pointer-events:none}
-.tag.a{left:14px;background:rgba(11,31,58,.82);color:var(--paper)}
-.tag.d{right:14px;background:var(--cy);color:var(--n9)}
-.cap{margin-top:12px;font-size:14px;color:var(--mut-d)}
-
-/* Conteúdo do mock (desenhado em 960x440) */
-.wf{background:#E9EEF4}
-.wf .bx{position:absolute;border:2px dashed #A7B4C4;border-radius:4px}
-.wf .ln{position:absolute;height:12px;border-radius:3px;background:#C5D0DC}
-.wf .img{position:absolute;border:2px dashed #A7B4C4;background:linear-gradient(to top right,transparent calc(50% - 1px),#C5D0DC calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#C5D0DC calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
-.mk{background:#F4F1EA;font-family:var(--f-t);color:#1E3A33}
-.mk .mnav{position:absolute;left:48px;right:48px;top:30px;display:flex;align-items:center;gap:26px;font-size:14px;color:#47615A}
-.mk .mlogo{font:700 22px/1 var(--f-d);color:#1E3A33;margin-right:auto;letter-spacing:-.03em}
-.mk .mlogo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2F7A64;margin-left:3px}
-.mk .mcta{background:#1E3A33;color:#F4F1EA;padding:10px 16px;border-radius:4px;font-weight:600}
-.mk h4{position:absolute;left:48px;top:118px;width:390px;margin:0;font:700 50px/1.02 var(--f-d);letter-spacing:-.035em}
-.mk .msub{position:absolute;left:48px;top:250px;width:340px;font-size:16px;line-height:1.5;color:#47615A}
-.mk .mbtn{position:absolute;left:48px;top:338px;display:flex;gap:12px}
-.mk .mbtn span{padding:13px 20px;border-radius:4px;font-weight:600;font-size:15px}
-.mk .mbtn span:first-child{background:#2F7A64;color:#fff}
-.mk .mbtn span:last-child{border:1.5px solid #1E3A33}
-.mk .room{position:absolute;left:500px;top:96px;width:412px;height:300px;border-radius:10px;overflow:hidden;background:linear-gradient(#DCE6DF,#C9D8CF)}
-.mk .room .win{position:absolute;left:56px;top:32px;width:132px;height:196px;border-radius:66px 66px 0 0;background:linear-gradient(#FFF7E3,#F4E3BE);box-shadow:inset 0 0 0 8px #EFE9DD}
-.mk .room .flo{position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(#B9A78C,#A5937A)}
-.mk .room .sofa{position:absolute;left:150px;bottom:52px;width:222px;height:82px;border-radius:18px 18px 8px 8px;background:linear-gradient(#2F7A64,#24604F)}
-.mk .room .sofa::before{content:"";position:absolute;left:14px;right:14px;top:-34px;height:52px;border-radius:16px;background:#3A8C74}
-.mk .room .plant{position:absolute;left:28px;bottom:58px;width:48px;height:118px}
-.mk .room .plant::before{content:"";position:absolute;left:8px;bottom:0;width:32px;height:36px;border-radius:4px 4px 10px 10px;background:#D9CBB5}
-.mk .room .plant::after{content:"";position:absolute;left:0;bottom:30px;width:48px;height:88px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 35%,#5FA085,#2F6F58)}
-.mk .room .lamp{position:absolute;right:40px;top:0;width:2px;height:90px;background:#1E3A33}
-.mk .room .lamp::after{content:"";position:absolute;left:-22px;bottom:-26px;width:46px;height:28px;border-radius:24px 24px 0 0;background:#1E3A33}
+/* Garantias, logo abaixo do topo */
+.facts{background:var(--n95);border-top:1px solid var(--line-d);padding-inline:max(5vw,16px)}
+.facts ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0 auto;padding:0}
+.facts li{display:flex;gap:12px;padding:22px 24px 22px 0;font-size:15px;line-height:1.45;color:var(--mut-d)}
+.facts li+li{padding-left:24px;border-left:1px solid var(--line-d)}
+.facts b{display:block;color:var(--paper);font:600 16px/1.3 var(--f-d)}
+.tick{width:10px;height:14px;flex:none;margin-top:3px;background:var(--cy);clip-path:polygon(0 0,45% 0,100% 100%,55% 100%)}
 
 /* ---------- Serviços ---------- */
 .svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
@@ -243,8 +224,6 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 /* ---------- Responsivo ---------- */
 @media(max-width:900px){
   .sec-head,.faq,.ct{grid-template-columns:minmax(0,1fr)}
-  .hero-row{grid-template-columns:minmax(0,1fr)}
-  .actions{justify-content:flex-start}
   .svc{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
   .steps::before{display:none}
@@ -253,9 +232,12 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .cases .case:last-child img{aspect-ratio:16/7}
 }
 @media(max-width:600px){
-  .hero .wrap{display:flex;flex-direction:column}
-  .hero h1{order:1}.hero .shot{order:2;margin-top:24px}.hero .cap{order:3}.hero .hero-row{order:4}.hero .facts{order:5}
-  .actions .btn{flex:1 1 auto}
+  .hero .actions .btn{flex:1 1 auto}
+  .facts ul{grid-template-columns:minmax(0,1fr)}
+  .facts li,.facts li+li{padding:16px 0;border-left:0}
+  .facts li+li{border-top:1px solid var(--line-d)}
+  .draft .ttl::after{content:"título, 8vw";top:-30px}
+  .dim{display:none}
   .steps{grid-template-columns:minmax(0,1fr);gap:0;padding-left:40px}
   .steps::before{display:block;left:10px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
   .steps li{padding:0 0 32px}
@@ -263,9 +245,6 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .cases{grid-template-columns:minmax(0,1fr)}
   .cases .case:last-child img{aspect-ratio:16/11}
   .f2{grid-template-columns:minmax(0,1fr)}
-  .tag{top:8px;padding:5px 8px;font-size:12px}.tag.a{left:8px}.tag.d{right:8px}
-  .knob{width:36px;height:36px;margin:-18px 0 0 -18px}
-  .url{font-size:12px}
   .spec thead{display:none}
   .spec tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line-l)}
   .spec td{border:0;padding:3px 0;width:auto!important}
@@ -312,52 +291,36 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 
 <main id="conteudo">
 <!-- ============ HERO ============ -->
-<section class="band hero dark" id="inicio">
-  <div class="wrap">
-    <h1>Sites sob medida e uma marca lapidada, do rascunho ao ar.</h1>
-    <div class="hero-row">
+<section class="hero dark" id="inicio" aria-labelledby="h1">
+  <!-- Rascunho: mesma composição, só estrutura. O script copia o conteúdo pronto para as linhas baterem. -->
+  <div class="draft layer" aria-hidden="true" inert>
+    <div class="edge l"></div>
+    <div class="edge r"><span class="note">margem</span></div>
+    <div class="dim"><span class="note">área de conteúdo</span></div>
+    <div class="wrap"></div>
+  </div>
+
+  <div class="final layer">
+    <div class="wrap">
+      <h1 class="ttl" id="h1">Sites e marcas, do rascunho ao ar.</h1>
       <p class="lead">A RR Tecnologia desenha e programa landing pages e sites institucionais, e refina a identidade visual da sua empresa para que ela fique legível na tela e apareça igual em todo lugar onde o cliente encontra você.</p>
       <div class="actions">
         <a class="btn btn-p" href="#contato"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
         <a class="btn btn-s" href="#projetos">Ver projetos</a>
       </div>
     </div>
-    <ul class="facts">
-      <li><i class="tick"></i>Código próprio, sem construtor de arrastar e soltar</li>
-      <li><i class="tick"></i>Meta de nota 90+ no PageSpeed no celular</li>
-      <li><i class="tick"></i>Domínio, código e arquivos da marca no seu nome</li>
-    </ul>
-
-    <figure class="shot" style="margin-inline:0;margin-bottom:0">
-      <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b></b>marearquitetura.com.br</span></div>
-      <div class="cut" id="cut">
-        <!-- ANTES: estrutura -->
-        <div class="stage wf" aria-hidden="true">
-          <div class="bx" style="left:48px;top:28px;width:110px;height:28px"></div>
-          <div class="ln" style="left:520px;top:36px;width:60px"></div><div class="ln" style="left:600px;top:36px;width:60px"></div><div class="ln" style="left:680px;top:36px;width:60px"></div>
-          <div class="bx" style="left:790px;top:26px;width:122px;height:34px"></div>
-          <div class="ln" style="left:48px;top:124px;width:360px;height:40px"></div>
-          <div class="ln" style="left:48px;top:178px;width:290px;height:40px"></div>
-          <div class="ln" style="left:48px;top:254px;width:330px"></div><div class="ln" style="left:48px;top:276px;width:300px"></div><div class="ln" style="left:48px;top:298px;width:240px"></div>
-          <div class="bx" style="left:48px;top:338px;width:150px;height:46px"></div><div class="bx" style="left:210px;top:338px;width:130px;height:46px"></div>
-          <div class="img" style="left:500px;top:96px;width:412px;height:300px"></div>
-        </div>
-        <!-- DEPOIS: lapidado -->
-        <div class="stage mk after" aria-hidden="true">
-          <div class="mnav"><span class="mlogo">maré<i></i></span><span>Projetos</span><span>Estúdio</span><span>Contato</span><span class="mcta">Agendar visita</span></div>
-          <h4>Interiores que respiram.</h4>
-          <p class="msub">Arquitetura residencial e comercial com luz natural, materiais honestos e obra acompanhada.</p>
-          <div class="mbtn"><span>Ver projetos</span><span>Falar com o estúdio</span></div>
-          <div class="room"><i class="win"></i><i class="flo"></i><i class="plant"></i><i class="sofa"></i><i class="lamp"></i></div>
-        </div>
-        <div class="leg" aria-hidden="true"></div>
-        <div class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
-        <span class="tag a">Antes: estrutura</span><span class="tag d">Depois: lapidado</span>
-        <input type="range" id="cutr" min="4" max="96" value="52" aria-label="Comparar antes e depois: arraste para mover o corte">
-      </div>
-    </figure>
-    <p class="cap">Arraste o corte para comparar a estrutura com o site pronto. Exemplo ilustrativo de um cliente fictício.</p>
   </div>
+
+  <div class="leg" id="leg" aria-hidden="true"></div>
+  <label class="cmp note"><span>Rascunho</span><input type="range" id="cutr" min="0" max="100" step="0.5" value="100" aria-label="Comparar o rascunho com a versão pronta"><span>Pronto</span></label>
+</section>
+
+<section class="facts dark" aria-label="Garantias">
+  <ul class="wrap">
+    <li><i class="tick"></i><span><b>Código próprio</b>sem construtor de arrastar e soltar</span></li>
+    <li><i class="tick"></i><span><b>Meta de nota 90+</b>no PageSpeed, medida no celular</span></li>
+    <li><i class="tick"></i><span><b>Tudo no seu nome</b>domínio, código e arquivos da marca</span></li>
+  </ul>
 </section>
 
 <!-- ============ SERVIÇOS ============ -->
@@ -577,35 +540,59 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   /* Configuração do contato: troque pelo número real (só dígitos, com 55 + DDD) */
   const WHATS = '5547988660576';
 
-  /* ---- Corte antes/depois na diagonal de 60° ---- */
-  const cut = document.getElementById('cut');
-  const rng = document.getElementById('cutr');
-  const stages = cut.querySelectorAll('.stage');
-  const setP = v => cut.style.setProperty('--p', v + '%');
-  const fit = () => {
-    const w = cut.clientWidth, h = cut.clientHeight;
-    const s = w / 960;
-    stages.forEach(e => { e.style.transform = 'scale(' + s + ')'; });
-    cut.style.setProperty('--k', (h * 0.2887).toFixed(1) + 'px'); /* h/2 · tan(30°) = inclinação de 60° */
-  };
-  const cutObs = new ResizeObserver(fit);
-  cutObs.observe(cut);
-  rng.addEventListener('input', () => setP(rng.value));
+  /* ---- Topo: o rascunho copia o conteúdo pronto ---- */
+  const hero = document.querySelector('.hero');
+  const draftWrap = hero.querySelector('.draft .wrap');
+  draftWrap.innerHTML = hero.querySelector('.final .wrap').innerHTML;
+  draftWrap.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  draftWrap.querySelectorAll('a').forEach(a => { a.removeAttribute('href'); a.setAttribute('tabindex', '-1'); });
+  const dh = draftWrap.querySelector('h1');
+  const dp = document.createElement('p'); dp.className = dh.className; dp.textContent = dh.textContent; dh.replaceWith(dp);
 
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!still) {
-    const from = 84, to = 52, dur = 1400, t0 = performance.now();
-    let moved = false;
-    rng.addEventListener('pointerdown', () => { moved = true; }, { once: true });
-    const step = t => {
-      if (moved) return;
-      const x = Math.min(1, (t - t0) / dur), e = 1 - (1 - x) ** 3;
-      const v = from + (to - from) * e;
-      setP(v.toFixed(2)); rng.value = v;
-      if (x < 1) requestAnimationFrame(step);
-    };
-    setP(from);
-    setTimeout(() => requestAnimationFrame(step), 450);
+  /* ---- O corte de 60°: --t é onde a perna toca o topo; --k2, o quanto ela avança até a base ---- */
+  const rng = document.getElementById('cutr');
+  const leg = document.getElementById('leg');
+  let W = 0, K2 = 0, BW = 18, v = 100, touched = false, animating = false;
+  const tFromV = x => -K2 - BW + (W + K2 + BW) * x / 100;
+  const vFromT = t => (t + K2 + BW) / (W + K2 + BW) * 100;
+  const restV = () => vFromT(W * (W < 700 ? 0.6 : 0.56));
+  const apply = () => { hero.style.setProperty('--t', tFromV(v).toFixed(1) + 'px'); rng.value = v; };
+  const fit = () => {
+    W = hero.clientWidth;
+    K2 = hero.clientHeight * Math.tan(Math.PI / 6); /* 60° com a horizontal */
+    BW = W < 700 ? 12 : 18;
+    hero.style.setProperty('--k2', K2.toFixed(1) + 'px');
+    hero.style.setProperty('--bw', BW + 'px');
+    if (!touched && !animating) v = restV();
+    apply();
+  };
+  new ResizeObserver(fit).observe(hero);
+  rng.addEventListener('input', () => { touched = true; v = +rng.value; apply(); });
+
+  let drag = false;
+  const fromPointer = e => {
+    const r = hero.getBoundingClientRect();
+    const t = e.clientX - r.left - ((e.clientY - r.top) / r.height) * K2 - BW / 2;
+    v = Math.max(0, Math.min(100, vFromT(t))); apply();
+  };
+  leg.addEventListener('pointerdown', e => { drag = true; touched = true; leg.setPointerCapture(e.pointerId); fromPointer(e); });
+  leg.addEventListener('pointermove', e => { if (drag) fromPointer(e); });
+  leg.addEventListener('pointerup', () => { drag = false; });
+
+  /* um único movimento: a perna varre o rascunho e lapida o topo */
+  fit();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animating = true; v = 0; apply();
+    setTimeout(() => {
+      const t0 = performance.now(), dur = 1700;
+      const step = now => {
+        if (touched) { animating = false; return; }
+        const x = Math.min(1, (now - t0) / dur), e = 1 - (1 - x) ** 3;
+        v = restV() * e; apply();
+        if (x < 1) requestAnimationFrame(step); else animating = false;
+      };
+      requestAnimationFrame(step);
+    }, 500);
   }
 
   /* ---- Formulário → mensagem de WhatsApp ---- */
