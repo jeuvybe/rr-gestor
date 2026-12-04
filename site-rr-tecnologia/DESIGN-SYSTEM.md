@@ -123,7 +123,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | 1b | Como contratar (branco) | Mostrar que começar é simples | 3 passos (conversa, proposta fechada, contrato) e CTA "Começar pelo WhatsApp" |
 | 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
 | 3 | Processo (branco) | Reduzir a insegurança | 4 etapas com duração e "você recebe" |
-| 4 | Projetos (navy) | Prova visual | 3 sites no ar: Borges Veículos, Morena Flor e Boa Escuta, com print, cidade, segmento e link |
+| 4 | Projetos (navy) | Prova visual | 2 sites no ar: Borges Veículos (site) e Morena Flor (site + marca), com print, o que a RR fez, segmento, cidade e link. Há espaço para um terceiro case, que o cliente vai mandar |
 | 4b | Investimento (claro) | Responder "quanto custa" antes da conversa | Página Essencial a partir de R$ 499, Site + Marca por proposta, Cuidado Mensal a partir de R$ 250/mês; formas de pagamento e garantias |
 | 4c | Raio-X (navy) | Captar quem ainda não decidiu | 5 sinais de que o site ficou para trás e CTA do raio-X grátis em até 72 horas |
 | 5 | Padrão técnico (claro) | Diferenciais verificáveis | Tabela critério / padrão / como conferir |
@@ -137,13 +137,15 @@ Ritmo de cor: **navy → branco → claro → branco → navy → claro → navy
 
 No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado). Procure por `ph`:
 
-- E-mail `contato@rrtecnologia.com.br` → confirmar o endereço.
-- CNPJ `00.000.000/0001-00`.
+- E-mail: retirado da página a pedido do cliente (canais: WhatsApp e Instagram).
 - Cases: os prints ficam em `img/case-*.webp` (960×660, 16:11, capturados da página inicial em dezembro de 2026). Para um case novo, capture a tela em 1440×990 e reduza para 960×660.
-- Prazos típicos, "Meta de nota 90+" e a duração do "período de ajustes": confirmar que são a política real.
-- Preços definidos: Página Essencial a partir de R$ 499; Cuidado Mensal a partir de R$ 250/mês; pagamento em até 10x no cartão com juros, ou entrada e restante na entrega. Falta o valor de partida do Site + Marca (hoje aparece "Proposta fechada").
-- Itens do Cuidado Mensal (hospedagem e SSL, backup e atualizações, 2 alterações por mês, relatório mensal): confirmar.
+- Período de ajustes: 15 dias depois que o site vai ao ar (confirmado).
+- Prazos típicos e "Meta de nota 90+": confirmar que são a política real.
+- Preços definidos: Página Essencial a partir de R$ 499; Cuidado Mensal a partir de R$ 250/mês; pagamento em até 10x no cartão com juros, ou entrada e restante na entrega.
+- Cuidado Mensal (confirmado): hospedagem e SSL, backup e atualizações de segurança, 2 alterações de conteúdo por mês. Sem relatório mensal.
+- Site + Marca fica como "Proposta fechada", sem valor na página (decisão do cliente).
 - Avaliações do Google e "quem faz" ainda não existem; não entram no site até haver dados reais.
-- Cidade: está como "Santa Catarina" (deduzido do @rrtecnologia.sc).
+- Cidade: Joinville, SC (confirmado). CNPJ 56.898.536/0001-20 (confirmado).
+- Terceiro case: o Boa Escuta saiu; o cliente vai mandar outro. Para incluir, copie um `article.case`, volte a grade de `.cases` para 3 colunas e acrescente o print em `img/`.
 
 Ao trocar, remova a classe `ph`.
