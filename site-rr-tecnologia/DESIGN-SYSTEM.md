@@ -140,7 +140,7 @@ No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado)
 - E-mail: retirado da página a pedido do cliente (canais: WhatsApp e Instagram).
 - Cases: os prints ficam em `img/case-*.webp` (960×660, 16:11, capturados da página inicial em dezembro de 2026). Para um case novo, capture a tela em 1440×990 e reduza para 960×660.
 - Período de ajustes: 15 dias depois que o site vai ao ar (confirmado).
-- Prazos típicos e "Meta de nota 90+": confirmar que são a política real.
+- Prazos típicos (sites: 2 a 4 semanas; marca: 1 a 3 semanas) e "Meta de nota 90+" no PageSpeed: confirmados.
 - Preços definidos: Página Essencial a partir de R$ 499; Cuidado Mensal a partir de R$ 250/mês; pagamento em até 10x no cartão com juros, ou entrada e restante na entrega.
 - Cuidado Mensal (confirmado): hospedagem e SSL, backup e atualizações de segurança, 2 alterações de conteúdo por mês. Sem relatório mensal.
 - Site + Marca fica como "Proposta fechada", sem valor na página (decisão do cliente).
