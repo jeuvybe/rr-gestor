@@ -106,24 +106,32 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | Card de projeto | Única | hover (sobe 3px, borda ciano), focus | Print 16:11 numa moldura de navegador com o domínio; o card inteiro é link com `aria-label`; imagem com `alt` descritivo; nome em H3 |
 | Tabela técnica | Única | Sem estados | Vira lista empilhada abaixo de 600px, com rótulos via `data-l` |
 | FAQ | `details` / `summary` | aberto/fechado | Nativo, funciona sem JS |
+| Link de WhatsApp | Botão primário, secundário, link de texto, botão flutuante | os do botão | Cada link tem `data-wa` (mensagem) e `data-ref` (etiqueta de origem). O script monta `wa.me/<número>?text=` e acrescenta `[ref: etiqueta]` no fim, para saber qual botão gerou a conversa. Sem JS, o link abre o WhatsApp sem texto |
+| Botão flutuante de WhatsApp | Só abaixo de 700px | escondido no topo e no contato | Quadrado de 56px no canto inferior direito, com `aria-label`. Some (opacidade + `visibility`) quando o topo ou o contato estão na tela, onde já há botões à vista |
+| Card de preço | Claro, escuro (destaque) | Sem estados | Preço em Sora 700 com "a partir de" acima; lista com marcador de 60°; botão no rodapé do card |
+| Formulário em etapas | 3 etapas | etapa atual, inválido | "Etapa X de 3" com `aria-live`, barra de progresso decorativa, foco vai para o primeiro campo da etapa. Sem JS, as três etapas aparecem juntas |
 | Topo com corte (rascunho / pronto) | Única | arrastando a perna, focus no controle | A camada pronta é o conteúdo real; o rascunho é cópia decorativa com `aria-hidden` e `inert`. O controle "Rascunho / Pronto" é um `input range` real, então teclado e leitor de tela funcionam |
 
 ## 5. Arquitetura da página
 
 | # | Seção | Objetivo | Conteúdo |
 |---|---|---|---|
-| Fixo | Cabeçalho | Navegar e converter de qualquer ponto | Assinatura, 5 âncoras, CTA "Pedir orçamento" |
+| Barra | Raio-X (navy profundo) | Isca para quem ainda não quer orçamento | "Raio-X grátis em até 72 horas" com link direto para o WhatsApp. Rola com a página |
+| Fixo | Cabeçalho | Navegar e converter de qualquer ponto | Assinatura, 5 âncoras (Serviços, Projetos, Investimento, Processo, Dúvidas), CTA "Pedir orçamento" que abre o WhatsApp |
 | 1 | Topo (navy) | Dizer o que faz em 5 s e mostrar o serviço acontecendo | Título grande "Sites e marcas, do rascunho ao ar.", apoio e 2 CTAs. A perna ciano atravessa o topo a 60°: à esquerda a versão pronta, à direita o rascunho (contornos, linhas de base, caixas tracejadas e anotações de medida) |
 | Faixa | Garantias (navy profundo) | Reduzir risco | 3 garantias em faixa logo abaixo do topo |
+| 1b | Como contratar (branco) | Mostrar que começar é simples | 3 passos (conversa, proposta fechada, contrato) e CTA "Começar pelo WhatsApp" |
 | 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
 | 3 | Processo (branco) | Reduzir a insegurança | 4 etapas com duração e "você recebe" |
 | 4 | Projetos (navy) | Prova visual | 3 sites no ar: Borges Veículos, Morena Flor e Boa Escuta, com print, cidade, segmento e link |
+| 4b | Investimento (claro) | Responder "quanto custa" antes da conversa | Página Essencial a partir de R$ 499, Site + Marca por proposta, Cuidado Mensal a partir de R$ 250/mês; formas de pagamento e garantias |
+| 4c | Raio-X (navy) | Captar quem ainda não decidiu | 5 sinais de que o site ficou para trás e CTA do raio-X grátis em até 72 horas |
 | 5 | Padrão técnico (claro) | Diferenciais verificáveis | Tabela critério / padrão / como conferir |
-| 6 | Dúvidas (branco) | Tirar objeções | 6 perguntas em `details` |
-| 7 | Contato (navy profundo) | Converter | Canais diretos + formulário que monta a mensagem de WhatsApp |
+| 6 | Dúvidas (branco) | Tirar objeções | 7 perguntas em `details`, com preço e raio-X |
+| 7 | Contato (navy profundo) | Converter | Canais diretos + formulário em 3 etapas (quem é você, o que precisa, prazo e detalhes) que monta a mensagem de WhatsApp com `[ref: formulario]` |
 | Fixo | Rodapé | Fechar | Assinatura, links, Instagram, CNPJ |
 
-Ritmo de cor: **navy → claro → branco → navy → claro → branco → navy**. O escuro predomina nas pontas (primeira e última impressão) e as seções claras carregam a leitura densa.
+Ritmo de cor: **navy → branco → claro → branco → navy → claro → navy → claro → branco → navy**. O escuro predomina nas pontas (primeira e última impressão) e as seções claras carregam a leitura densa.
 
 ## 6. Placeholders para trocar
 
@@ -133,6 +141,9 @@ No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado)
 - CNPJ `00.000.000/0001-00`.
 - Cases: os prints ficam em `img/case-*.webp` (960×660, 16:11, capturados da página inicial em dezembro de 2026). Para um case novo, capture a tela em 1440×990 e reduza para 960×660.
 - Prazos típicos, "Meta de nota 90+" e a duração do "período de ajustes": confirmar que são a política real.
+- Preços definidos: Página Essencial a partir de R$ 499; Cuidado Mensal a partir de R$ 250/mês; pagamento em até 10x no cartão com juros, ou entrada e restante na entrega. Falta o valor de partida do Site + Marca (hoje aparece "Proposta fechada").
+- Itens do Cuidado Mensal (hospedagem e SSL, backup e atualizações, 2 alterações por mês, relatório mensal): confirmar.
+- Avaliações do Google e "quem faz" ainda não existem; não entram no site até haver dados reais.
 - Cidade: está como "Santa Catarina" (deduzido do @rrtecnologia.sc).
 
 Ao trocar, remova a classe `ph`.

@@ -54,6 +54,8 @@ p{margin:0}
 .light .mut,.white .mut,.light .lead,.white .lead{color:var(--mut-l)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 .ph{text-decoration:underline dotted;text-underline-offset:3px}
+[hidden]{display:none!important}
+.in{color:var(--cyd);font-weight:600;text-underline-offset:3px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--cy);color:var(--n9);padding:10px 14px;border-radius:var(--r-s);z-index:99}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--cy);outline-offset:3px}
@@ -64,7 +66,7 @@ p{margin:0}
 .btn:active{transform:translateY(1px)}
 .btn-p{background:var(--cy);color:var(--n9)}
 .btn-p:hover{background:#2BC6E2}
-.btn-s{border-color:rgba(243,247,252,.32);color:var(--paper)}
+.btn-s{background:transparent;border-color:rgba(243,247,252,.32);color:var(--paper)}
 .btn-s:hover{border-color:var(--paper)}
 .light .btn-s,.white .btn-s{border-color:#B9C6D6;color:var(--n9)}
 .light .btn-s:hover,.white .btn-s:hover{border-color:var(--n9)}
@@ -208,12 +210,57 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 .opts legend{padding:0}
 .opts label{margin:0}
 .opts input{position:absolute;opacity:0;pointer-events:none}
-.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1.5px solid var(--n7);cursor:pointer;font-weight:500;transition:border-color var(--t1),background var(--t1)}
+.opts label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1.5px solid var(--n7);cursor:pointer;font-weight:500;transition:border-color var(--t1),background var(--t1)}
 .opts input:checked+span{border-color:var(--cy);background:rgba(0,184,217,.12);color:var(--paper)}
 .opts input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.fstep{display:none;font:600 16px/1.3 var(--f-d);outline:none}
+.fhead .mut{font-size:14px;color:var(--mut-d)}
+.prog{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.prog i{height:4px;border-radius:2px;background:var(--n7);transition:background var(--t2) var(--ease)}
+.prog i.on{background:var(--cy)}
+.js-steps .fstep{display:block}.js-steps .prog{display:grid}
+.st{display:grid;gap:18px}
+.js-steps .st:not(.on){display:none}
+.fnav{display:flex;flex-wrap:wrap;gap:12px}
+.fnav .btn-p{flex:1 1 auto}
+.opt-tag{font-weight:400;color:var(--mut-d)}
 .out{display:none;gap:12px;flex-wrap:wrap;align-items:center;padding:14px;border-radius:var(--r-s);background:rgba(0,184,217,.1);border:1px solid rgba(0,184,217,.35)}
 .out.on{display:flex}
 .out p{flex:1 1 220px;font-size:15px}
+
+/* ---------- Barra do raio-X ---------- */
+.tb{background:var(--n95);border-bottom:1px solid var(--line-d);padding:9px max(5vw,16px);font-size:14px;line-height:1.4;color:var(--mut-d);text-align:center}
+.tb a{color:var(--cy);font-weight:600;text-underline-offset:3px;margin-left:4px;white-space:nowrap}
+
+/* ---------- Como contratar ---------- */
+.steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(32px,4vw,48px)}
+
+/* ---------- Investimento ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.price{font:700 clamp(30px,3vw,40px)/1.05 var(--f-d);letter-spacing:-.02em}
+.price small{display:block;font:500 14px/1.3 var(--f-t);letter-spacing:0;margin-bottom:6px;color:var(--mut-l)}
+.price span{font-size:.5em;font-weight:600;letter-spacing:0}
+.price.txt{font-size:clamp(24px,2.2vw,30px)}
+.card.d .price small{color:var(--mut-d)}
+.plan .foot{justify-content:flex-start}
+.terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;margin-top:20px;padding:clamp(24px,3vw,36px);background:var(--white);border:1px solid var(--line-l);border-radius:var(--r-l)}
+.terms h3{margin-bottom:12px}
+.terms p{color:var(--mut-l)}
+
+/* ---------- Raio-X ---------- */
+.rx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.rx .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
+.signs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.signs li{display:flex;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line-d);font-size:17px;line-height:1.5}
+.signs li::before{content:"";flex:none;width:9px;height:12px;transform:translateY(1px);background:var(--cy);clip-path:polygon(0 0,45% 0,100% 100%,55% 100%)}
+
+/* ---------- Botão flutuante (celular) ---------- */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:16px;background:var(--cy);color:var(--n9);display:none;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease),visibility var(--t2)}
+.fab svg{width:28px;height:28px}
+.fab.off{opacity:0;transform:translateY(14px);visibility:hidden}
+@media(max-width:700px){.fab{display:grid}}
 
 /* ---------- Rodapé ---------- */
 .foot-b{background:var(--n95);border-top:1px solid var(--line-d);padding-block:36px}
@@ -223,7 +270,9 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 
 /* ---------- Responsivo ---------- */
 @media(max-width:900px){
-  .sec-head,.faq,.ct{grid-template-columns:minmax(0,1fr)}
+  .sec-head,.faq,.ct,.rx,.terms{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .steps.s3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .svc{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
   .steps::before{display:none}
@@ -238,7 +287,8 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   .facts li+li{border-top:1px solid var(--line-d)}
   .draft .ttl::after{content:"título, 8vw";top:-30px}
   .dim{display:none}
-  .steps{grid-template-columns:minmax(0,1fr);gap:0;padding-left:40px}
+  .steps,.steps.s3{grid-template-columns:minmax(0,1fr);gap:0;padding-left:40px}
+  .tb .lng{display:none}
   .steps::before{display:block;left:10px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
   .steps li{padding:0 0 32px}
   .mark{left:-40px}
@@ -272,6 +322,8 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   <symbol id="ml" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
 </svg>
 
+<p class="tb"><span class="lng">Seu site e seu Instagram passam a mesma imagem? </span>Raio-X grátis em até 72 horas. <a href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero o raio-X grátis do meu site e do meu Instagram." data-ref="barra-raio-x" target="_blank" rel="noopener">Quero o raio-X</a></p>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="RR Tecnologia, início">
@@ -280,12 +332,12 @@ input[aria-invalid=true]{border-color:#FF6B6B}
     </a>
     <nav class="nav" aria-label="Seções">
       <a href="#servicos">Serviços</a>
-      <a href="#processo">Processo</a>
       <a href="#projetos">Projetos</a>
-      <a href="#padrao">Padrão técnico</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#processo">Processo</a>
       <a href="#perguntas">Dúvidas</a>
     </nav>
-    <a class="btn btn-p" href="#contato"><svg aria-hidden="true"><use href="#wa"/></svg><span>Pedir orçamento</span></a>
+    <a class="btn btn-p" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero um orçamento." data-ref="cabecalho" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Pedir orçamento</span></a>
   </div>
 </header>
 
@@ -305,7 +357,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
       <h1 class="ttl" id="h1">Sites e marcas, do rascunho ao ar.</h1>
       <p class="lead">A RR Tecnologia desenha e programa landing pages e sites institucionais, e refina a identidade visual da sua empresa para que ela fique legível na tela e apareça igual em todo lugar onde o cliente encontra você.</p>
       <div class="actions">
-        <a class="btn btn-p" href="#contato"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
+        <a class="btn btn-p" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero um orçamento de site ou de identidade visual." data-ref="topo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
         <a class="btn btn-s" href="#projetos">Ver projetos</a>
       </div>
     </div>
@@ -321,6 +373,25 @@ input[aria-invalid=true]{border-color:#FF6B6B}
     <li><i class="tick"></i><span><b>Meta de nota 90+</b>no PageSpeed, medida no celular</span></li>
     <li><i class="tick"></i><span><b>Tudo no seu nome</b>domínio, código e arquivos da marca</span></li>
   </ul>
+</section>
+
+<!-- ============ COMO CONTRATAR ============ -->
+<section class="band white" id="como-contratar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Do primeiro oi ao contrato em três passos.</h2>
+      <p class="lead">Tudo começa por uma conversa no WhatsApp. Antes de pagar qualquer coisa, você já sabe o valor, o prazo e o que está incluído.</p>
+    </div>
+    <ol class="steps s3">
+      <li><i class="mark"></i><div class="when">Passo 1</div><h3>Conte o que você precisa</h3><p>Mande uma mensagem com o tipo de projeto e, se tiver, o link do site ou do Instagram atual.</p></li>
+      <li><i class="mark"></i><div class="when">Passo 2</div><h3>Receba uma proposta fechada</h3><p>Páginas, prazo, valor e forma de pagamento por escrito. Não cobramos por hora.</p></li>
+      <li><i class="mark"></i><div class="when">Passo 3</div><h3>Assine e acompanhe</h3><p>Contrato e cronograma assinados. Você acompanha cada etapa por um link de prévia.</p></li>
+    </ol>
+    <div class="sec-cta">
+      <a class="btn btn-p" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero começar um projeto." data-ref="como-contratar" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Começar pelo WhatsApp</a>
+      <span class="mut">Respondemos em horário comercial.</span>
+    </div>
+  </div>
 </section>
 
 <!-- ============ SERVIÇOS ============ -->
@@ -355,7 +426,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
           <li>Botão de WhatsApp, formulário e eventos de clique medidos</li>
           <li>SEO técnico, publicação, domínio e certificado SSL</li>
         </ul>
-        <div class="foot"><span class="mut">Prazo típico: 2 a 4 semanas</span><a class="btn btn-s" href="#contato">Quero um site</a></div>
+        <div class="foot"><span class="mut">Prazo típico: 2 a 4 semanas</span><a class="btn btn-s" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero um site ou uma landing page." data-ref="servicos-site" target="_blank" rel="noopener">Quero um site</a></div>
       </article>
 
       <article class="card d">
@@ -386,7 +457,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
           <li>Par tipográfico e escala de tamanhos para web</li>
           <li>Manual de uso enxuto em PDF e arquivos em SVG e PNG</li>
         </ul>
-        <div class="foot"><span class="mut">Prazo típico: 1 a 3 semanas</span><a class="btn btn-s" href="#contato">Quero lapidar a marca</a></div>
+        <div class="foot"><span class="mut">Prazo típico: 1 a 3 semanas</span><a class="btn btn-s" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero lapidar a identidade visual da minha marca." data-ref="servicos-marca" target="_blank" rel="noopener">Quero lapidar a marca</a></div>
       </article>
     </div>
   </div>
@@ -424,7 +495,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
         <div class="meta"><h3>Borges Veículos</h3><span class="chip">Seminovos</span></div>
         <p class="seg">Canoinhas, SC</p>
         <p class="desc">Estoque online com busca por modelo e filtro por estilo, simulação de parcelas e fechamento pelo WhatsApp.</p>
-        <a class="go" href="https://borges-veiculos-kappa.vercel.app/" target="_blank" rel="noopener">Ver site no ar ↗</a>
+        <a class="go" href="https://borges-veiculos-kappa.vercel.app/" target="_blank" rel="noopener">Ver site no ar</a>
       </article>
       <article class="case">
         <a class="m" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Morena Flor · Espaço Mulher em nova aba">
@@ -434,7 +505,7 @@ input[aria-invalid=true]{border-color:#FF6B6B}
         <div class="meta"><h3>Morena Flor · Espaço Mulher</h3><span class="chip">Beleza</span></div>
         <p class="seg">Vila Velha, ES</p>
         <p class="desc">Salão com serviços, depoimentos e agendamento em um toque, pelo WhatsApp ou pela agenda online.</p>
-        <a class="go" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener">Ver site no ar ↗</a>
+        <a class="go" href="https://morena-flor-six.vercel.app/" target="_blank" rel="noopener">Ver site no ar</a>
       </article>
       <article class="case">
         <a class="m" href="https://www.boaescuta.com/" target="_blank" rel="noopener" aria-label="Abrir o site Boa Escuta em nova aba">
@@ -444,9 +515,85 @@ input[aria-invalid=true]{border-color:#FF6B6B}
         <div class="meta"><h3>Boa Escuta</h3><span class="chip">Saúde auditiva</span></div>
         <p class="seg">Guaratuba, PR</p>
         <p class="desc">Clínica de aparelhos auditivos com serviços, catálogo de aparelhos, endereço e blog.</p>
-        <a class="go" href="https://www.boaescuta.com/" target="_blank" rel="noopener">Ver site no ar ↗</a>
+        <a class="go" href="https://www.boaescuta.com/" target="_blank" rel="noopener">Ver site no ar</a>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ============ INVESTIMENTO ============ -->
+<section class="band light" id="investimento">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Quanto investir</h2>
+      <p class="lead">Os valores abaixo são o ponto de partida. Depois da conversa você recebe a proposta fechada, e o valor combinado não muda no fim.</p>
+    </div>
+    <div class="plans">
+      <article class="card l plan">
+        <div><h3>Página Essencial</h3><p class="mut" style="margin-top:8px">Para estar no ar rápido com uma página que leva o cliente ao WhatsApp.</p></div>
+        <p class="price"><small>a partir de</small>R$ 499</p>
+        <ul class="list">
+          <li>Landing page com proposta, serviços, provas e chamada final</li>
+          <li>Layout testado no celular e no computador</li>
+          <li>Botão de WhatsApp com cliques medidos</li>
+          <li>Publicação com SSL e SEO técnico</li>
+        </ul>
+        <div class="foot"><a class="btn btn-s" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Tenho interesse na Página Essencial, a partir de R$ 499." data-ref="plano-essencial" target="_blank" rel="noopener">Quero a Página Essencial</a></div>
+      </article>
+      <article class="card d plan">
+        <div><h3>Site + Marca</h3><p class="mut" style="margin-top:8px">Para quem quer o site e a identidade visual feitos juntos, com as mesmas cores, fontes e medidas.</p></div>
+        <p class="price txt"><small>valor por projeto</small>Proposta fechada</p>
+        <ul class="list">
+          <li>Site institucional de até 6 páginas</li>
+          <li>Lapidação da logo, paleta e tipografia</li>
+          <li>Manual de uso enxuto e arquivos em SVG e PNG</li>
+          <li>Tudo publicado e registrado no seu nome</li>
+        </ul>
+        <div class="foot"><a class="btn btn-p" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero uma proposta de site e identidade visual juntos." data-ref="plano-site-marca" target="_blank" rel="noopener">Pedir proposta</a></div>
+      </article>
+      <article class="card l plan">
+        <div><h3>Cuidado Mensal</h3><p class="mut" style="margin-top:8px">Para o site continuar rápido, seguro e atualizado depois da entrega.</p></div>
+        <p class="price"><small>a partir de</small>R$ 250<span>/mês</span></p>
+        <ul class="list">
+          <li>Hospedagem e certificado SSL renovados</li>
+          <li>Backup e atualizações de segurança</li>
+          <li>Duas alterações de conteúdo por mês</li>
+          <li>Relatório mensal de visitas e cliques no WhatsApp</li>
+        </ul>
+        <div class="foot"><a class="btn btn-s" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero saber mais sobre o Cuidado Mensal." data-ref="plano-cuidado" target="_blank" rel="noopener">Quero o Cuidado Mensal</a></div>
+      </article>
+    </div>
+    <div class="terms">
+      <div><h3>Como pagar</h3><p>Em até 10x no cartão, com juros, ou com uma entrada e o restante na entrega.</p></div>
+      <div><h3>O que fica garantido</h3>
+        <ul class="list">
+          <li>Contrato com escopo, valor e cronograma antes de começar</li>
+          <li>Período de ajustes depois que o site vai ao ar</li>
+          <li>Domínio, código e arquivos registrados no seu nome</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAIO-X ============ -->
+<section class="band dark" id="raio-x">
+  <div class="wrap rx">
+    <div>
+      <h2>Seu negócio cresceu e o site ficou para trás?</h2>
+      <p class="lead" style="margin-top:16px">Se algum destes sinais é familiar, peça o raio-X. Você manda o link do site ou do Instagram e, em até 72 horas, recebe pelo WhatsApp o que está travando e o que mudar primeiro.</p>
+      <div class="actions">
+        <a class="btn btn-p" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Quero o raio-X grátis do meu site e do meu Instagram." data-ref="secao-raio-x" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quero o raio-X grátis</a>
+        <span class="mut">Grátis e sem compromisso de contratar.</span>
+      </div>
+    </div>
+    <ul class="signs" aria-label="Sinais de que o site precisa de atenção">
+      <li>O cliente pergunta endereço e horário pelo direct porque não acha no site.</li>
+      <li>A tabela de preços ainda é um PDF mandado no WhatsApp.</li>
+      <li>A logo some ou fica cortada na foto de perfil do Instagram.</li>
+      <li>O site demora para abrir ou fica torto no celular.</li>
+      <li>Quem pesquisa seu nome no Google acha o concorrente primeiro.</li>
+    </ul>
   </div>
 </section>
 
@@ -476,12 +623,13 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   <div class="wrap faq">
     <div>
       <h2>Dúvidas comuns</h2>
-      <p class="lead" style="margin-top:16px">Não achou a sua? Mande no WhatsApp, respondemos em horário comercial.</p>
+      <p class="lead" style="margin-top:16px">Não achou a sua? <a class="in" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Tenho uma dúvida antes de contratar." data-ref="duvidas" target="_blank" rel="noopener">Mande no WhatsApp</a>. Respondemos em horário comercial.</p>
     </div>
     <div class="qa">
-      <details open><summary>Quanto custa um site?</summary><p>Depende do número de páginas e de quem escreve os textos. Depois do diagnóstico você recebe uma proposta fechada, com valor, prazo e o que está incluído. Não cobramos por hora, então o valor combinado não muda no fim.</p></details>
+      <details open><summary>Quanto custa um site?</summary><p>A Página Essencial começa em R$ 499. Sites com mais páginas ou com lapidação da marca recebem uma proposta fechada, com valor, prazo e o que está incluído. Você paga em até 10x no cartão, com juros, ou com uma entrada e o restante na entrega. Não cobramos por hora, então o valor combinado não muda no fim.</p></details>
+      <details><summary>Como funciona o raio-X grátis?</summary><p>Você manda o link do site ou do Instagram pelo WhatsApp. Em até 72 horas devolvemos uma lista curta do que está travando e do que mudar primeiro. Você pode usar a lista por conta própria; se quiser ajuda para fazer, montamos uma proposta.</p></details>
       <details><summary>Preciso já ter logo e textos?</summary><p>Não. Se a marca precisa de ajuste, a lapidação entra antes do site. Os textos a gente organiza com você a partir de uma conversa e de um roteiro de perguntas.</p></details>
-      <details><summary>Consigo editar o site depois?</summary><p>Sim. Textos, fotos e preços ficam em pontos fáceis de editar, e você recebe um guia curto. Se preferir, fazemos as alterações por você.</p></details>
+      <details><summary>Consigo editar o site depois?</summary><p>Sim. Textos, fotos e preços ficam em pontos fáceis de editar, e você recebe um guia curto. Se preferir, o Cuidado Mensal, a partir de R$ 250 por mês, inclui duas alterações por mês feitas por nós.</p></details>
       <details><summary>Vocês cuidam da hospedagem e do domínio?</summary><p>Configuramos tudo, com o registro no seu nome. Assim o site continua seu se um dia você mudar de fornecedor.</p></details>
       <details><summary>A lapidação muda minha logo inteira?</summary><p>Não. Mantemos o que o cliente já reconhece e corrigimos proporções, espessuras, contraste e versões para funcionar do favicon ao letreiro.</p></details>
       <details><summary>Atendem fora de Santa Catarina?</summary><p>Sim. Todo o processo funciona a distância, com reuniões por vídeo e prévias por link.</p></details>
@@ -496,24 +644,52 @@ input[aria-invalid=true]{border-color:#FF6B6B}
       <h2>Conte o que você precisa. A proposta chega pelo WhatsApp.</h2>
       <p class="lead" style="margin-top:16px">Preencha ao lado e a mensagem já sai montada. Se preferir, fale direto por um destes canais.</p>
       <ul class="chan">
-        <li><span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><small>WhatsApp</small><a href="https://wa.me/5547988660576">(47) 98866-0576</a></span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span><span><small>WhatsApp</small><a href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia!" data-ref="contato" target="_blank" rel="noopener">(47) 98866-0576</a></span></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#ig"/></svg></span><span><small>Instagram</small><a href="https://www.instagram.com/rrtecnologia.sc/">@rrtecnologia.sc</a></span></li>
         <li><span class="ic"><svg aria-hidden="true"><use href="#ml"/></svg></span><span><small>E-mail</small><a class="ph" href="mailto:contato@rrtecnologia.com.br">contato@rrtecnologia.com.br</a></span></li>
       </ul>
     </div>
     <form id="fm" novalidate>
-      <div class="f2">
-        <div><label for="f-nome">Seu nome</label><input type="text" id="f-nome" autocomplete="name" required><div class="err" id="e-nome"></div></div>
-        <div><label for="f-emp">Empresa ou segmento</label><input type="text" id="f-emp" autocomplete="organization" placeholder="Ex.: clínica, loja, escritório"></div>
+      <div class="fhead">
+        <p class="fstep" id="fstep" tabindex="-1" aria-live="polite"></p>
+        <p class="mut">Leva 1 minuto. A mensagem chega pronta no WhatsApp.</p>
       </div>
-      <fieldset class="opts">
-        <legend class="lg">Do que você precisa?</legend>
-        <label><input type="radio" name="tipo" id="t-site" value="um site ou landing page" checked><span>Site ou landing page</span></label>
-        <label><input type="radio" name="tipo" id="t-marca" value="lapidar a identidade visual"><span>Lapidar a marca</span></label>
-        <label><input type="radio" name="tipo" id="t-ambos" value="site e lapidação da marca"><span>Os dois</span></label>
-      </fieldset>
-      <div><label for="f-msg">Conte um pouco do projeto</label><textarea id="f-msg" placeholder="Tem site hoje? Qual o objetivo? Tem prazo?"></textarea></div>
-      <button class="btn btn-p" type="submit"><svg aria-hidden="true"><use href="#wa"/></svg>Montar mensagem</button>
+      <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+      <div class="st on" data-t="quem é você">
+        <div class="f2">
+          <div><label for="f-nome">Seu nome</label><input type="text" id="f-nome" autocomplete="name" required><div class="err" id="e-nome"></div></div>
+          <div><label for="f-emp">Empresa ou segmento <span class="opt-tag">(opcional)</span></label><input type="text" id="f-emp" autocomplete="organization" placeholder="Ex.: clínica, loja, escritório"></div>
+        </div>
+      </div>
+
+      <div class="st" data-t="o que você precisa">
+        <fieldset class="opts">
+          <legend class="lg">Do que você precisa?</legend>
+          <label><input type="radio" name="tipo" value="um site ou landing page" checked><span>Site ou landing page</span></label>
+          <label><input type="radio" name="tipo" value="lapidar a identidade visual"><span>Lapidar a marca</span></label>
+          <label><input type="radio" name="tipo" value="site e lapidação da marca"><span>Site + marca</span></label>
+          <label><input type="radio" name="tipo" value="o Cuidado Mensal para o meu site"><span>Cuidado mensal</span></label>
+          <label><input type="radio" name="tipo" value="o raio-X grátis do meu site e Instagram"><span>Raio-X grátis</span></label>
+        </fieldset>
+        <div><label for="f-link">Link do site ou do Instagram atual <span class="opt-tag">(opcional)</span></label><input type="text" id="f-link" inputmode="url" autocomplete="url" placeholder="suaempresa.com.br ou @perfil"></div>
+      </div>
+
+      <div class="st" data-t="prazo e detalhes">
+        <fieldset class="opts">
+          <legend class="lg">Para quando? <span class="opt-tag">(opcional)</span></legend>
+          <label><input type="radio" name="prazo" value="o quanto antes"><span>O quanto antes</span></label>
+          <label><input type="radio" name="prazo" value="em até 1 mês"><span>Em até 1 mês</span></label>
+          <label><input type="radio" name="prazo" value="sem pressa"><span>Sem pressa</span></label>
+        </fieldset>
+        <div><label for="f-msg">Algo mais que devemos saber? <span class="opt-tag">(opcional)</span></label><textarea id="f-msg" placeholder="Objetivo da página, sites de que você gosta, dúvidas sobre pagamento"></textarea></div>
+      </div>
+
+      <div class="fnav">
+        <button class="btn btn-s" type="button" id="f-back" hidden>Voltar</button>
+        <button class="btn btn-p" type="button" id="f-next" hidden>Continuar</button>
+        <button class="btn btn-p" type="submit" id="f-send"><svg aria-hidden="true"><use href="#wa"/></svg>Montar mensagem</button>
+      </div>
       <div class="out" id="out" role="status" aria-live="polite">
         <p id="out-t">Mensagem pronta.</p>
         <a class="btn btn-p" id="out-a" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
@@ -523,6 +699,8 @@ input[aria-invalid=true]{border-color:#FF6B6B}
   </div>
 </section>
 </main>
+
+<a class="fab" href="https://wa.me/5547988660576" data-wa="Olá, RR Tecnologia! Vim pelo site." data-ref="flutuante" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <footer class="foot-b">
   <div class="wrap fb" style="padding-inline:max(5vw,16px)">
@@ -539,6 +717,10 @@ input[aria-invalid=true]{border-color:#FF6B6B}
 {
   /* Configuração do contato: troque pelo número real (só dígitos, com 55 + DDD) */
   const WHATS = '5547988660576';
+
+  /* ---- Links de WhatsApp: cada botão leva uma mensagem pronta e a etiqueta de onde veio ---- */
+  const waLink = (texto, ref) => 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto + (ref ? '\n\n[ref: ' + ref + ']' : ''));
+  document.querySelectorAll('a[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa, a.dataset.ref); });
 
   /* ---- Topo: o rascunho copia o conteúdo pronto ---- */
   const hero = document.querySelector('.hero');
@@ -595,30 +777,75 @@ input[aria-invalid=true]{border-color:#FF6B6B}
     }, 500);
   }
 
-  /* ---- Formulário → mensagem de WhatsApp ---- */
+  /* ---- Botão flutuante: some no topo e no contato, onde já há botões à vista ---- */
+  const fab = document.querySelector('.fab');
+  const vis = new Map();
+  fab.classList.add('off');
+  const fio = new IntersectionObserver(es => {
+    es.forEach(e => vis.set(e.target, e.isIntersecting));
+    fab.classList.toggle('off', [...vis.values()].some(Boolean));
+  });
+  fio.observe(hero);
+  fio.observe(document.getElementById('contato'));
+
+  /* ---- Formulário em 3 etapas → mensagem de WhatsApp ---- */
   const fm = document.getElementById('fm');
   const nome = document.getElementById('f-nome');
   const emp = document.getElementById('f-emp');
+  const link = document.getElementById('f-link');
   const msg = document.getElementById('f-msg');
   const out = document.getElementById('out');
   const outA = document.getElementById('out-a');
   const outT = document.getElementById('out-t');
   const eNome = document.getElementById('e-nome');
-  let texto = '';
+  const steps = [...fm.querySelectorAll('.st')];
+  const bars = [...fm.querySelectorAll('.prog i')];
+  const fstep = document.getElementById('fstep');
+  const bBack = document.getElementById('f-back');
+  const bNext = document.getElementById('f-next');
+  const bSend = document.getElementById('f-send');
+  let cur = 0, texto = '';
+
+  const show = (i, foco) => {
+    cur = i;
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    bars.forEach((b, k) => b.classList.toggle('on', k <= i));
+    fstep.textContent = 'Etapa ' + (i + 1) + ' de ' + steps.length + ': ' + steps[i].dataset.t;
+    bBack.hidden = i === 0;
+    bNext.hidden = i === steps.length - 1;
+    bSend.hidden = i !== steps.length - 1;
+    if (i !== steps.length - 1) out.classList.remove('on');
+    if (foco) {
+      const f = steps[i].querySelector('input:checked, input, textarea');
+      (f || fstep).focus();
+    }
+  };
+  const nomeOk = () => {
+    if (nome.value.trim()) { nome.removeAttribute('aria-invalid'); eNome.textContent = ''; return true; }
+    nome.setAttribute('aria-invalid', 'true');
+    eNome.textContent = 'Diga como podemos te chamar.';
+    return false;
+  };
+  fm.classList.add('js-steps');
+  show(0, false);
+
+  bNext.addEventListener('click', () => {
+    if (cur === 0 && !nomeOk()) { show(0, false); nome.focus(); return; }
+    show(Math.min(cur + 1, steps.length - 1), true);
+  });
+  bBack.addEventListener('click', () => show(Math.max(cur - 1, 0), true));
 
   fm.addEventListener('submit', ev => {
     ev.preventDefault();
-    const n = nome.value.trim();
-    if (!n) {
-      nome.setAttribute('aria-invalid', 'true');
-      eNome.textContent = 'Diga como podemos te chamar.';
-      nome.focus();
-      return;
-    }
-    nome.removeAttribute('aria-invalid'); eNome.textContent = '';
+    if (cur < steps.length - 1) { bNext.click(); return; }
+    if (!nomeOk()) { show(0, false); nome.focus(); return; }
+    const n = nome.value.trim(), e = emp.value.trim(), l = link.value.trim(), m = msg.value.trim();
     const tipo = fm.querySelector('input[name=tipo]:checked').value;
-    texto = 'Olá, RR Tecnologia! Sou ' + n + (emp.value.trim() ? ' (' + emp.value.trim() + ')' : '') +
-      ' e preciso de ' + tipo + '.' + (msg.value.trim() ? '\n\n' + msg.value.trim() : '');
+    const prazo = fm.querySelector('input[name=prazo]:checked');
+    texto = 'Olá, RR Tecnologia! Sou ' + n + (e ? ' (' + e + ')' : '') + ' e preciso de ' + tipo + '.' +
+      (l ? '\nSite ou Instagram atual: ' + l : '') +
+      (prazo ? '\nPrazo: ' + prazo.value : '') +
+      (m ? '\n\n' + m : '') + '\n\n[ref: formulario]';
     outA.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto);
     outT.textContent = 'Mensagem pronta, ' + n.split(' ')[0] + '. Abra no WhatsApp ou copie o texto.';
     out.classList.add('on');
