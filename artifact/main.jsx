@@ -37,7 +37,7 @@ function Carregando({ texto, erro }) {
   return (
     <div className="grid min-h-screen place-items-center bg-brand-navy p-6 text-white">
       <div className="max-w-sm text-center">
-        <svg viewBox="194 284 697 471" className="mx-auto h-12 w-auto" style={{ aspectRatio: '697 / 471' }} aria-hidden="true"><g fill="#fff" fillRule="evenodd"><path d="M194 284H377.5A147.5 147.5 0 0 1 377.5 579H273V755H194ZM273 363V500H377.5A68.5 68.5 0 0 0 377.5 363Z" /><path d="M345.5 594H437.5L531 755H439Z" /><path d="M554 284H737.5A147.5 147.5 0 0 1 737.5 579H633V755H554ZM633 363V500H737.5A68.5 68.5 0 0 0 737.5 363Z" /></g><path d="M705.5 594H797.5L891 755H799Z" fill="#00B8D9" /></svg>
+        <svg viewBox="0 0 1274.2 1040.2" className="mx-auto h-12 w-auto" style={{ aspectRatio: '1274.2 / 1040.2' }} aria-hidden="true"><path fill="#fff" fillRule="evenodd" d="M0.0 0.0H416.0A338.2 338.2 0 0 1 602.3 620.4L832.0 1040.2H613.6L414.5 676.4H187.0V1040.2H0ZM187.0 187.5H416.0A150.7 150.7 0 0 1 416.0 488.9H187.0ZM596.8 0.0H936.0A338.2 338.2 0 0 1 974.8 674.2L873.4 488.9H936.0A150.7 150.7 0 0 0 936.0 187.5H768.6A383.5 383.5 0 0 0 596.8 0.0Z" /><path d="M768.6 488.9H873.4L1175.1 1040.2H957.2L708.7 586.0A383.5 383.5 0 0 0 768.6 488.9Z" fill="#00B8D9" /></svg>
         <div className="mt-5 font-display text-xl font-bold">RR Gestor · demonstração</div>
         {erro ? <p className="mt-3 text-sm text-rose-300">{erro}</p> : <p className="mt-3 flex items-center justify-center gap-2 text-sm text-cyan-100/80"><Loader2 className="h-4 w-4 animate-spin" />{texto}</p>}
         <p className="mt-6 text-xs text-cyan-100/50">Banco, login e WhatsApp simulados aqui mesmo, sem servidor. Nada sai desta página.</p>

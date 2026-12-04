@@ -1,20 +1,14 @@
-// Logo RR Tecnologia (marca nova): traços retos, pernas em paralelogramo, a do segundo R em ciano
-export const LOGO_VIEWBOX = '194 284 697 471';
-export const LOGO_R = 'M194 284H377.5A147.5 147.5 0 0 1 377.5 579H273V755H194ZM273 363V500H377.5A68.5 68.5 0 0 0 377.5 363Z';
-export const LOGO_PERNA = 'M345.5 594H437.5L531 755H439Z';
-export const LOGO_R2 = 'M554 284H737.5A147.5 147.5 0 0 1 737.5 579H633V755H554ZM633 363V500H737.5A68.5 68.5 0 0 0 737.5 363Z';
-export const LOGO_PERNA_CIANO = 'M705.5 594H797.5L891 755H799Z';
+// Logo RR Tecnologia: o segundo R nasce do bojo do primeiro, e a perna dele é ciano
+export const LOGO_VIEWBOX = '0 0 1274.2 1040.2';
+export const LOGO_BRANCO = 'M0.0 0.0H416.0A338.2 338.2 0 0 1 602.3 620.4L832.0 1040.2H613.6L414.5 676.4H187.0V1040.2H0ZM187.0 187.5H416.0A150.7 150.7 0 0 1 416.0 488.9H187.0ZM596.8 0.0H936.0A338.2 338.2 0 0 1 974.8 674.2L873.4 488.9H936.0A150.7 150.7 0 0 0 936.0 187.5H768.6A383.5 383.5 0 0 0 596.8 0.0Z';
+export const LOGO_CIANO = 'M768.6 488.9H873.4L1175.1 1040.2H957.2L708.7 586.0A383.5 383.5 0 0 0 768.6 488.9Z';
 
 export default function Logo({ className = 'h-8 w-auto', claro }) {
   const cor = claro ? 'fill-white' : 'fill-brand-navy dark:fill-white';
   return (
-    <svg viewBox={LOGO_VIEWBOX} className={className} style={{ aspectRatio: '697 / 471' }} aria-label="RR Tecnologia" role="img">
-      <g className={cor} fillRule="evenodd">
-        <path d={LOGO_R} />
-        <path d={LOGO_PERNA} />
-        <path d={LOGO_R2} />
-      </g>
-      <path d={LOGO_PERNA_CIANO} fill="#00B8D9" />
+    <svg viewBox={LOGO_VIEWBOX} className={className} style={{ aspectRatio: '1274.2 / 1040.2' }} aria-label="RR Tecnologia" role="img">
+      <path className={cor} fillRule="evenodd" d={LOGO_BRANCO} />
+      <path d={LOGO_CIANO} fill="#00B8D9" />
     </svg>
   );
 }

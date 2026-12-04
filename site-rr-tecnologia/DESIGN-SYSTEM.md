@@ -9,8 +9,8 @@ A implementação de referência é `index.html` nesta pasta: HTML, CSS e JS pur
 
 | Elemento | Por que é forte |
 |---|---|
-| Monograma RR geométrico | Haste reta e bojo de raio constante. Lê bem de 20px a fachada. |
-| Perna do segundo R em ciano | É a única cor da marca e sugere movimento, por isso serve de assinatura. |
+| Monograma RR geométrico | O segundo R nasce do bojo do primeiro: os dois bojos têm o mesmo raio, e um vão curvo, concêntrico ao primeiro bojo, separa as letras. Lê bem de 20px a fachada. |
+| Perna do segundo R em ciano | É a única cor da marca e sugere movimento, por isso serve de assinatura. Ela começa na base do bojo e acompanha o vão curvo. |
 | Contraste navy × off-white | 15,35:1. Passa com folga em qualquer tamanho. |
 | Terminais retos | Dão um tom técnico, que combina com engenharia e código. |
 
@@ -23,13 +23,13 @@ A implementação de referência é `index.html` nesta pasta: HTML, CSS e JS pur
 | Dois navies no repositório: `#0A1F3A` (tailwind) e `#0B1F3A` (ícone) | Faixas de cor que não batem lado a lado | Navy oficial único: `#0B1F3A` |
 | Sem assinatura com nome | O monograma sozinho não diz o que a empresa faz | Assinatura horizontal: monograma + "RR Tecnologia" + descritor "Sites e identidade visual" |
 | "Tecnologia" é genérico para um estúdio de sites | Pode ser confundido com suporte de TI | O descritor fica fixo na assinatura do site e das redes |
-| Sem elemento gráfico de apoio | Páginas tendem a ficar vazias ou poluídas com enfeites aleatórios | O ângulo de 60° da perna vira o sistema: marcadores, padrão de fundo e o corte entre rascunho e versão pronta no topo |
+| Sem elemento gráfico de apoio | Páginas tendem a ficar vazias ou poluídas com enfeites aleatórios | O ângulo de 61° da perna vira o sistema: marcadores, padrão de fundo e o corte entre rascunho e versão pronta no topo |
 
-> A perna do R tem inclinação de 93,5 por 161 unidades, ou seja, **60° em relação à horizontal**. Todas as diagonais do sistema usam esse ângulo.
+> Logo redesenhada em dezembro de 2026 a partir do arquivo do cliente e vetorizada com medidas exatas: bojos de raio 338,2 (contraforma 150,7), vão de raio 383,5, haste de 187 e altura de 1040,2 unidades. As pernas avançam 0,547 por unidade de altura, ou seja, **61,3° em relação à horizontal**. O corte do topo e a imagem de compartilhamento usam esse ângulo.
 
 ## 2. Regras de uso da logo
 
-- **Área de proteção:** 1 haste (79 unidades da logo, cerca de 17% da altura) livre em volta.
+- **Área de proteção:** 1 haste (187 unidades da logo, cerca de 18% da altura) livre em volta.
 - **Tamanho mínimo:** monograma 20px de altura na tela (8 mm impresso). Assinatura com nome: 120px de largura.
 - **Versões:**
   - *Negativa (principal):* off-white `#F3F7FC` sobre navy `#0B1F3A`, perna em ciano.
@@ -93,7 +93,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 - **Raio:** `--r-s: 6px` para botões, campos e chips. `--r-l: 14px` para cards e molduras, como o bojo do R. Nunca formato pílula: a marca é de cantos retos.
 - **Sombra:** no escuro a profundidade vem da superfície mais clara (`n9 → n8`), não de sombra. No claro: `0 1px 2px rgba(11,31,58,.06), 0 16px 40px -18px rgba(11,31,58,.28)`.
 - **Padrão geométrico:** linhas finas a 120° (paralelas à perna), ciano a 6% ou 7% de opacidade, sempre com máscara de degradê. Usado só na faixa de contato. O rascunho do topo usa outra textura: grade de 32px em grafite a 7%.
-- **Marcador:** paralelogramo 9×12px a 60° (a perna em miniatura). Substitui bolinhas e ícones de check.
+- **Marcador:** paralelogramo 9×12px inclinado na direção da perna (a perna em miniatura). Substitui bolinhas e ícones de check.
 - **Movimento:** 160ms (hover/estado) e 280ms (abrir/fechar), `cubic-bezier(.2,.7,.2,1)`. Um único movimento de destaque: ao carregar, a perna varre o topo do rascunho até a versão pronta (1,7 s). Tudo é desligado com `prefers-reduced-motion`.
 
 ## 4. Componentes
@@ -103,13 +103,13 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 | Botão | Primário (ciano + navy), secundário (contorno) | hover, active (desce 1px), focus (anel ciano 2px) | Altura mínima 48px (42px no cabeçalho) |
 | Campo de texto | Padrão | hover, focus (borda ciano), inválido (`aria-invalid`, borda vermelha + mensagem) | 16px para o iOS não dar zoom; rótulo sempre visível |
 | Chip de escolha | Rádio estilizado | selecionado (borda ciano + fundo 12%), focus | 44px de altura, `fieldset` + `legend` |
-| Card de serviço | Claro, escuro | Sem estados | Título H3, lista com marcador de 60° |
+| Card de serviço | Claro, escuro | Sem estados | Título H3, lista com marcador da perna |
 | Card de projeto | Única | hover (sobe 3px, borda ciano), focus | Print 16:11 numa moldura de navegador com o domínio; o card inteiro é link com `aria-label`; imagem com `alt` descritivo; nome em H3 |
 | Tabela técnica | Única | Sem estados | Vira lista empilhada abaixo de 600px, com rótulos via `data-l` |
 | FAQ | `details` / `summary` | aberto/fechado | Nativo, funciona sem JS |
 | Link de WhatsApp | Botão primário, secundário, link de texto, botão flutuante | os do botão | Cada link tem `data-wa` (mensagem) e `data-ref` (etiqueta de origem). O script monta `wa.me/<número>?text=` e acrescenta `[ref: etiqueta]` no fim, para saber qual botão gerou a conversa. Sem JS, o link abre o WhatsApp sem texto |
 | Botão flutuante de WhatsApp | Só abaixo de 700px | escondido no topo e no contato | Quadrado de 56px no canto inferior direito, com `aria-label`. Some (opacidade + `visibility`) quando o topo ou o contato estão na tela, onde já há botões à vista |
-| Card de preço | Claro, escuro (destaque) | Sem estados | Preço em Sora 700 com "a partir de" acima; lista com marcador de 60°; botão no rodapé do card |
+| Card de preço | Claro, escuro (destaque) | Sem estados | Preço em Sora 700 com "a partir de" acima; lista com marcador da perna; botão no rodapé do card |
 | Formulário em etapas | 3 etapas | etapa atual, inválido | "Etapa X de 3" com `aria-live`, barra de progresso decorativa, foco vai para o primeiro campo da etapa. Sem JS, as três etapas aparecem juntas |
 | Topo com corte (rascunho / pronto) | Única | arrastando a perna, focus no controle | A camada pronta é o conteúdo real; o rascunho é cópia decorativa com `aria-hidden` e `inert`. O controle "Rascunho / Pronto" é um `input range` real, então teclado e leitor de tela funcionam |
 
@@ -119,7 +119,7 @@ A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circular
 |---|---|---|---|
 | Barra | Raio-X (navy profundo) | Isca para quem ainda não quer orçamento | "Raio-X grátis em até 72 horas" com link direto para o WhatsApp. Rola com a página |
 | Fixo | Cabeçalho | Navegar e converter de qualquer ponto | Assinatura, 5 âncoras (Serviços, Projetos, Investimento, Processo, Dúvidas), CTA "Pedir orçamento" que abre o WhatsApp |
-| 1 | Topo (navy) | Dizer o que faz em 5 s e mostrar o serviço acontecendo | Título grande "Sites e marcas, do rascunho ao ar.", apoio e 2 CTAs. A perna ciano atravessa o topo a 60°: à esquerda a versão pronta, à direita o rascunho (contornos, linhas de base, caixas tracejadas e anotações de medida) |
+| 1 | Topo (navy) | Dizer o que faz em 5 s e mostrar o serviço acontecendo | Título grande "Sites e marcas, do rascunho ao ar.", apoio e 2 CTAs. A perna ciano atravessa o topo a 61°: à esquerda a versão pronta, à direita o rascunho (contornos, linhas de base, caixas tracejadas e anotações de medida) |
 | Faixa | Garantias (navy profundo) | Reduzir risco | 3 garantias em faixa logo abaixo do topo |
 | 1b | Como contratar (branco) | Mostrar que começar é simples | 3 passos (conversa, proposta fechada, contrato) e CTA "Começar pelo WhatsApp" |
 | 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
