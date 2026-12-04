@@ -1,0 +1,149 @@
+# RR Tecnologia: identidade lapidada para web
+
+Base de marca e design system do site de **criação de sites e lapidação de identidade visual**.
+A implementação de referência é `index.html` nesta pasta: HTML, CSS e JS puros, num arquivo só, sem build.
+
+---
+
+## 1. Diagnóstico da logo
+
+**O que já funciona (e não se mexe)**
+
+| Elemento | Por que é forte |
+|---|---|
+| Monograma RR geométrico | Haste reta e bojo de raio constante. Lê bem de 20px a fachada. |
+| Perna do segundo R em ciano | É a única cor da marca e sugere movimento. Vira a assinatura da marca. |
+| Contraste navy × off-white | 15,35:1. Passa com folga em qualquer tamanho. |
+| Terminais retos | Dão um tom técnico e preciso. Combinam com engenharia e código. |
+
+**O que precisava de lapidação**
+
+| Problema | Risco | Lapidação adotada |
+|---|---|---|
+| Ciano `#00B8D9` sobre branco dá **2,37:1** | Link ou texto ciano em seção clara fica ilegível e reprova na WCAG | Criado o **ciano profundo `#007A94`** (4,99:1 no branco) só para texto e ícones em fundo claro |
+| Texto branco sobre botão ciano dá **2,37:1** | O CTA "padrão" de mercado (texto branco) fica ilegível | Botão primário = **fundo ciano + texto navy** (6,97:1) |
+| Dois navies no repositório: `#0A1F3A` (tailwind) e `#0B1F3A` (ícone) | Faixas de cor que não batem lado a lado | Navy oficial único: **`#0B1F3A`** |
+| Sem assinatura com nome | O monograma sozinho não diz o que a empresa faz | Assinatura horizontal: monograma + "RR Tecnologia" + descritor "Sites e identidade visual" |
+| "Tecnologia" é genérico para um estúdio de sites | Pode ser confundido com suporte de TI | O descritor fica fixo na assinatura do site e das redes |
+| Sem elemento gráfico de apoio | Páginas tendem a ficar vazias ou poluídas com enfeites aleatórios | O **ângulo de 60° da perna** vira o sistema: marcadores, padrão de fundo e o corte antes/depois do hero |
+
+> A perna do R tem inclinação de 93,5 por 161 unidades, ou seja **60° em relação à horizontal**. Esse ângulo é o DNA gráfico da marca: tudo que for diagonal no sistema usa 60°.
+
+---
+
+## 2. Regras de uso da logo
+
+- **Área de proteção:** 1 haste (79 unidades da logo, cerca de 17% da altura) livre em volta.
+- **Tamanho mínimo:** monograma 20px de altura na tela (8 mm impresso). Assinatura com nome: 120px de largura.
+- **Versões:**
+  - *Negativa (principal):* off-white `#F3F7FC` sobre navy `#0B1F3A`, perna em ciano.
+  - *Positiva:* navy sobre branco ou `#F3F7FC`, perna em ciano.
+  - *Monocromática:* tudo off-white ou tudo navy. A perna perde o ciano só quando a impressão tem uma cor.
+  - *Favicon / avatar:* quadrado navy com cantos de raio 20% e o monograma centralizado (já está em `app/icon.svg`).
+- **Nunca:** aplicar ciano na primeira perna; usar degradê, sombra, contorno ou brilho; girar ou distorcer; pôr a logo sobre foto sem uma faixa sólida; usar o ciano como fundo da logo.
+
+---
+
+## 3. Tokens
+
+### Cores
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--n95` | `#071628` | Fundo mais profundo: rodapé, faixa de contato, campos |
+| `--n9` | `#0B1F3A` | **Navy oficial.** Superfície principal escura, texto em fundo claro |
+| `--n8` | `#11294A` | Superfície elevada no escuro (cards, molduras) |
+| `--n7` | `#1B3A62` | Bordas de campos e divisores no escuro |
+| `--paper` | `#F3F7FC` | Texto no escuro; fundo das seções claras |
+| `--white` | `#FFFFFF` | Seções claras de contraste máximo, cards claros |
+| `--cy` | `#00B8D9` | **Acento.** CTA, foco, estado ativo, perna da logo. Só sobre navy |
+| `--cyd` | `#007A94` | Ciano para texto e ícones sobre fundo claro |
+| `--cyt` | `#DDF5FA` | Fundo de ilustrações e realces claros |
+| `--mut-d` | `#A9B8CC` | Texto secundário no escuro (8,19:1) |
+| `--mut-l` | `#4A5B73` | Texto secundário no claro (6,92:1) |
+| `--line-d` | `rgba(243,247,252,.12)` | Divisores no escuro |
+| `--line-l` | `#DCE4EE` | Divisores no claro |
+
+**Regra do ciano:** no máximo um elemento ciano dominante por bloco, e ele sempre marca ação ou estado. Ciano nunca é usado só para enfeitar.
+
+**Contrastes verificados (WCAG 2.x)**
+
+| Combinação | Razão | Resultado |
+|---|---|---|
+| `#F3F7FC` sobre `#0B1F3A` | 15,35 | AAA |
+| `#00B8D9` sobre `#0B1F3A` | 6,97 | AA (AAA em texto grande) |
+| `#0B1F3A` sobre `#00B8D9` (botão) | 6,97 | AA |
+| `#A9B8CC` sobre `#0B1F3A` | 8,19 | AAA |
+| `#007A94` sobre `#FFFFFF` | 4,99 | AA |
+| `#4A5B73` sobre `#F3F7FC` | 6,43 | AA |
+| `#00B8D9` sobre `#FFFFFF` | 2,37 | **Reprovado: não usar para texto** |
+
+### Tipografia
+
+| Papel | Fonte | Peso | Tamanho | Altura de linha |
+|---|---|---|---|---|
+| Display (H1) | Sora | 700 | `clamp(36px, 5.4vw, 64px)` | 1.08, tracking −0.02em |
+| Título de seção (H2) | Sora | 700 | `clamp(28px, 3.6vw, 44px)` | 1.08 |
+| Título de card (H3) | Sora | 600 | 21px | 1.25 |
+| Texto de abertura | Inter | 400 | 18px | 1.6, até 62 caracteres |
+| Texto | Inter | 400 | 16px | 1.6 |
+| Rótulo / legenda | Inter | 500–600 | 14px (mínimo 13px) | 1.3 |
+
+A Sora foi escolhida porque é geométrica, tem terminais retos e bojos circulares, a mesma lógica do monograma. A Inter cuida da leitura longa.
+
+### Espaçamento, forma, profundidade e movimento
+
+- **Espaçamento:** base 4px → 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 112. Faixas: `clamp(56px, 7vw, 112px)` vertical, `max(5vw, 16px)` lateral. Conteúdo até 1240px.
+- **Raio:** `--r-s: 6px` para botões, campos e chips. `--r-l: 14px` para cards e molduras, ecoando o bojo do R. Nunca formato pílula: a marca é de cantos retos.
+- **Sombra:** no escuro a profundidade vem da superfície mais clara (`n9 → n8`), não de sombra. No claro: `0 1px 2px rgba(11,31,58,.06), 0 16px 40px -18px rgba(11,31,58,.28)`.
+- **Padrão geométrico:** linhas finas a 120° (paralelas à perna), ciano a 6–7% de opacidade, sempre com máscara de degradê. Usado só no hero e na faixa de contato.
+- **Marcador:** paralelogramo 9×12px a 60° (a perna em miniatura). Substitui bolinhas e ícones de check.
+- **Movimento:** 160ms (hover/estado) e 280ms (abrir/fechar), `cubic-bezier(.2,.7,.2,1)`. Um único movimento de destaque: o corte do hero desliza ao carregar. Tudo é desligado com `prefers-reduced-motion`.
+
+---
+
+## 4. Componentes
+
+| Componente | Variantes | Estados | Observação de acessibilidade |
+|---|---|---|---|
+| Botão | Primário (ciano + navy), secundário (contorno) | hover, active (desce 1px), focus (anel ciano 2px) | Altura mínima 48px (42px no cabeçalho) |
+| Campo de texto | Padrão | hover, focus (borda ciano), inválido (`aria-invalid`, borda vermelha + mensagem) | 16px para o iOS não dar zoom; rótulo sempre visível |
+| Chip de escolha | Rádio estilizado | selecionado (borda ciano + fundo 12%), focus | 44px de altura, `fieldset` + `legend` |
+| Card de serviço | Claro, escuro | — | Título H3, lista com marcador de 60° |
+| Card de projeto | — | — | Mock decorativo com `aria-hidden`, nome em H3 |
+| Tabela técnica | — | — | Vira lista empilhada abaixo de 600px, com rótulos via `data-l` |
+| FAQ | `details` / `summary` | aberto/fechado | Nativo, funciona sem JS |
+| Comparador antes/depois | — | arrastando, focus | `input range` real: teclado e leitor de tela funcionam |
+
+---
+
+## 5. Arquitetura da página
+
+| # | Seção | Objetivo | Conteúdo |
+|---|---|---|---|
+| — | Cabeçalho fixo | Navegar e converter de qualquer ponto | Assinatura, 5 âncoras, CTA "Pedir orçamento" |
+| 1 | Hero (navy) | Dizer o que faz em 5 s | H1, apoio, 2 CTAs, 3 garantias, comparador antes/depois com corte a 60° |
+| 2 | Serviços (claro) | Mostrar as duas frentes | Card "Sites e landing pages" + card "Lapidação de identidade", com entregáveis e prazo típico |
+| 3 | Processo (branco) | Reduzir a insegurança | 4 etapas com duração e "você recebe" |
+| 4 | Projetos (navy) | Prova visual | 3 cards de case (hoje conceitos ilustrativos) |
+| 5 | Padrão técnico (claro) | Diferenciais verificáveis | Tabela critério / padrão / como conferir |
+| 6 | Dúvidas (branco) | Tirar objeções | 6 perguntas em `details` |
+| 7 | Contato (navy profundo) | Converter | Canais diretos + formulário que monta a mensagem de WhatsApp |
+| — | Rodapé | Fechar | Assinatura, links, Instagram, CNPJ |
+
+Ritmo de cor: **navy → claro → branco → navy → claro → branco → navy**. O escuro predomina nas pontas (primeira e última impressão) e as seções claras carregam a leitura densa.
+
+---
+
+## 6. Placeholders para trocar
+
+No HTML, todo dado provisório visível tem `class="ph"` (sublinhado pontilhado). Procure por `ph` e por `WHATS`:
+
+- `WHATS = '5500000000000'` no script e o link `wa.me` → número real com 55 + DDD.
+- E-mail `contato@rrtecnologia.com.br` → confirmar o endereço.
+- CNPJ `00.000.000/0001-00`.
+- Os 3 cases da seção Projetos são **conceitos fictícios**: trocar por projetos reais (imagem 16:11, nome, segmento, o que foi feito).
+- Prazos típicos, "Meta de nota 90+" e a duração do "período de ajustes": confirmar que são a política real.
+- Cidade: está como "Santa Catarina" (deduzido do @rrtecnologia.sc).
+
+Ao trocar, remova a classe `ph`.
